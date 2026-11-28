@@ -285,6 +285,87 @@
   .act.pop .ic { transform: scale(1.25); }
   .post-meta { margin-left: auto; padding-right: 8px; display: inline-flex; gap: .8rem; color: var(--mute); font-size: .8rem; font-weight: 600; }
   .post-meta span { display: inline-flex; align-items: center; gap: .25rem; }
+  .post-cm-link { display: block; background: none; border: 0; padding: .1rem 16px .2rem; color: var(--mute); font-size: .86rem; font-weight: 600; cursor: pointer; text-align: left; }
+  .post-cm-link:hover { color: var(--text-2); }
+
+  /* ═══ Comentarios (panel estilo TikTok / Instagram) ═══ */
+  .cm-back { position: fixed; inset: 0; z-index: 90; background: rgb(0 0 0 / .55); display: flex; align-items: flex-end; justify-content: center;
+    opacity: 0; transition: opacity .22s ease; }
+  .cm-back.open { opacity: 1; }
+  .cm-sheet { width: 100%; max-width: 620px; height: min(80vh, 760px); height: min(80dvh, 760px); background: var(--bg); color: var(--text);
+    border-radius: 18px 18px 0 0; display: flex; flex-direction: column; overflow: hidden; box-shadow: 0 -10px 40px rgb(0 0 0 / .35);
+    transform: translateY(100%); transition: transform .28s cubic-bezier(.2, .8, .2, 1); }
+  .cm-back.open .cm-sheet { transform: none; }
+  @media (min-width: 760px) {
+    .cm-back { align-items: center; padding: 24px; }
+    .cm-sheet { border-radius: 18px; height: min(82vh, 780px); transform: translateY(24px) scale(.98); }
+  }
+  @media (prefers-reduced-motion: reduce) { .cm-back, .cm-sheet { transition: none; } }
+  .cm-grab { width: 40px; height: 4px; border-radius: 4px; background: var(--line); margin: 8px auto 0; flex: none; touch-action: none; cursor: grab; }
+  @media (min-width: 760px) { .cm-grab { display: none; } }
+  .cm-head { position: relative; display: flex; align-items: center; justify-content: center; padding: .7rem 3rem .8rem; border-bottom: 1px solid var(--line); flex: none; touch-action: none; }
+  .cm-head h2 { font-size: .98rem; font-weight: 800; letter-spacing: -.01em; }
+  .cm-head .cm-x { position: absolute; right: 8px; top: 50%; transform: translateY(-50%); }
+  .cm-list { flex: 1; overflow-y: auto; overscroll-behavior: contain; padding: .4rem 0 1rem; -webkit-overflow-scrolling: touch; }
+  .cm-item { display: grid; grid-template-columns: 38px 1fr 40px; gap: .7rem; padding: .7rem 14px .2rem 16px; }
+  .cm-item.flash { animation: cm-flash 1.6s ease; }
+  @keyframes cm-flash { 0%, 40% { background: var(--accent-soft); } 100% { background: transparent; } }
+  .cm-replies .cm-item { grid-template-columns: 28px 1fr 40px; padding: .55rem 0 .1rem; }
+  .cm-av { width: 38px; height: 38px; border-radius: 50%; display: grid; place-items: center; font-weight: 800; font-size: .95rem; color: #fff; flex: none; object-fit: cover; text-transform: uppercase; }
+  .cm-replies .cm-av { width: 28px; height: 28px; font-size: .75rem; }
+  .cm-main { min-width: 0; }
+  .cm-meta { display: flex; align-items: center; flex-wrap: wrap; gap: .3rem; font-size: .8rem; color: var(--mute); line-height: 1.3; }
+  .cm-meta b { color: var(--text-2); font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 62vw; }
+  .cm-meta .verified { width: 14px; height: 14px; color: var(--accent); }
+  .cm-replies .cm-tag { display: none; }
+  .cm-tag { white-space: nowrap; font-size: .66rem; font-weight: 800; letter-spacing: .03em; text-transform: uppercase; padding: .12rem .42rem; border-radius: 999px; background: var(--accent-soft); color: var(--accent); }
+  .cm-pin { display: inline-flex; align-items: center; gap: .25rem; font-size: .72rem; font-weight: 700; color: var(--mute); margin-bottom: .2rem; }
+  .cm-text { margin-top: .15rem; font-size: .92rem; line-height: 1.45; color: var(--text); white-space: pre-wrap; overflow-wrap: anywhere; }
+  .cm-actions { display: flex; align-items: center; flex-wrap: wrap; gap: .1rem .9rem; margin-top: .35rem; font-size: .78rem; color: var(--mute); }
+  .cm-actions button { background: none; border: 0; padding: .2rem 0; color: var(--mute); font-weight: 700; font-size: .78rem; cursor: pointer; }
+  .cm-actions button:hover { color: var(--text-2); }
+  .cm-actions .danger:hover { color: #ef4444; }
+  .cm-by-creator { display: inline-flex; align-items: center; gap: .3rem; font-weight: 700; color: var(--text-2); }
+  .cm-by-creator img, .cm-by-creator .avatar-ph { width: 16px; height: 16px; border-radius: 50%; font-size: .5rem; object-fit: cover; }
+  .cm-by-creator i { color: var(--accent); font-style: normal; font-size: .8rem; }
+  .cm-like { display: flex; flex-direction: column; align-items: center; gap: .1rem; background: none; border: 0; padding: .3rem 0 0; color: var(--mute); cursor: pointer; font-size: .72rem; font-weight: 700; }
+  .cm-like .ic { width: 18px; height: 18px; transition: transform .2s; }
+  .cm-like.liked { color: var(--accent); }
+  .cm-like.liked .ic { fill: currentColor; }
+  .cm-like.pop .ic { transform: scale(1.3); }
+  .cm-replies { margin-top: .1rem; }
+  .cm-more { display: inline-flex; align-items: center; gap: .55rem; background: none; border: 0; padding: .45rem 0 .2rem; color: var(--mute); font-weight: 700; font-size: .8rem; cursor: pointer; }
+  .cm-more::before { content: ""; width: 24px; height: 1px; background: var(--line); }
+  .cm-more:hover { color: var(--text-2); }
+  .cm-more[disabled] { opacity: .6; cursor: default; }
+  .cm-empty { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .4rem; text-align: center; height: 100%; min-height: 220px; padding: 2rem; color: var(--mute); }
+  .cm-empty .ic { width: 40px; height: 40px; opacity: .55; margin-bottom: .3rem; }
+  .cm-empty b { color: var(--text); font-size: 1rem; }
+  .cm-skel { display: grid; grid-template-columns: 38px 1fr; gap: .7rem; padding: .8rem 16px; }
+  .cm-skel i { display: block; border-radius: 8px; background: var(--bg-3); animation: cm-sk 1.2s ease-in-out infinite; }
+  .cm-skel i:first-child { width: 38px; height: 38px; border-radius: 50%; }
+  @keyframes cm-sk { 50% { opacity: .45; } }
+  .cm-foot { flex: none; border-top: 1px solid var(--line); background: var(--bg); padding: .55rem 12px calc(.6rem + env(safe-area-inset-bottom)); }
+  .cm-emojis { display: flex; justify-content: space-between; gap: .2rem; padding: 0 .2rem .45rem; }
+  .cm-emojis button { background: none; border: 0; font-size: 1.35rem; line-height: 1; padding: .2rem .3rem; border-radius: 8px; cursor: pointer; transition: transform .12s; }
+  .cm-emojis button:hover { transform: scale(1.18); }
+  .cm-replying { display: flex; align-items: center; justify-content: space-between; gap: .5rem; font-size: .8rem; color: var(--mute); background: var(--bg-2);
+    border-radius: 10px; padding: .4rem .5rem .4rem .75rem; margin-bottom: .45rem; }
+  .cm-replying b { color: var(--text-2); }
+  .cm-replying button { background: none; border: 0; color: var(--mute); cursor: pointer; display: grid; place-items: center; padding: .15rem; }
+  .cm-form { display: flex; align-items: flex-end; gap: .55rem; }
+  .cm-form .cm-av { width: 34px; height: 34px; font-size: .85rem; margin-bottom: 3px; }
+  .cm-field { flex: 1; min-width: 0; display: flex; align-items: flex-end; gap: .3rem; background: var(--bg-2); border: 1px solid var(--line); border-radius: 22px; padding: .3rem .35rem .3rem .95rem; transition: border-color .15s; }
+  .cm-field:focus-within { border-color: color-mix(in srgb, var(--accent) 55%, var(--line)); }
+  .cm-field textarea { flex: 1; min-width: 0; resize: none; border: 0; outline: 0; background: transparent; color: var(--text); font: inherit; font-size: 16px; line-height: 1.35; max-height: 120px; padding: .38rem 0; }
+  .cm-send { flex: none; width: 34px; height: 34px; border-radius: 50%; border: 0; background: var(--accent); color: #fff; display: grid; place-items: center; cursor: pointer; transition: opacity .15s, transform .15s; }
+  .cm-send:disabled { opacity: .35; cursor: default; }
+  .cm-send:not(:disabled):active { transform: scale(.92); }
+  .cm-send .ic { width: 17px; height: 17px; }
+  .cm-count { text-align: right; font-size: .7rem; color: var(--mute); padding: .25rem .4rem 0; min-height: 1em; }
+  .cm-count.warn { color: #f59e0b; }
+  .cm-guest { display: flex; align-items: center; justify-content: space-between; gap: .75rem; padding: .25rem .2rem; }
+  .cm-guest p { font-size: .86rem; color: var(--text-2); font-weight: 600; }
 
   .media-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3px; }
   @media (min-width: 640px) { .media-grid { padding: 3px 0; } }
@@ -722,6 +803,53 @@ const EN = {
   "Lo que desbloqueas hoy": "What you unlock today",
   "Lo que no publico en ningún otro lado. Solo +18.": "What I don't post anywhere else. 18+ only.",
   "Me gusta": "Likes",
+  "Comentarios": "Comments",
+  "1 comentario": "1 comment",
+  "{n} comentarios": "{n} comments",
+  "Ver 1 comentario": "View 1 comment",
+  "Ver los {n} comentarios": "View all {n} comments",
+  "Ver 1 respuesta": "View 1 reply",
+  "Ver {n} respuestas": "View {n} replies",
+  "Ver 1 respuesta más": "View 1 more reply",
+  "Ver {n} respuestas más": "View {n} more replies",
+  "Responder": "Reply",
+  "Respondiendo a": "Replying to",
+  "Cancelar respuesta": "Cancel reply",
+  "Eliminar": "Delete",
+  "Fijar": "Pin",
+  "Desfijar": "Unpin",
+  "Fijado por {name}": "Pinned by {name}",
+  "por {name}": "by {name}",
+  "Creadora": "Creator",
+  "Agrega un comentario…": "Add a comment…",
+  "Escribe un comentario": "Write a comment",
+  "Publicar comentario": "Post comment",
+  "Crea una cuenta gratis para comentar": "Create a free account to comment",
+  "Aún no hay comentarios": "No comments yet",
+  "Sé la primera persona en comentar.": "Be the first to comment.",
+  "No se pudieron cargar los comentarios": "Couldn't load comments",
+  "No se pudieron cargar las respuestas": "Couldn't load replies",
+  "Reintentar": "Try again",
+  "¿Eliminar esta respuesta?": "Delete this reply?",
+  "¿Eliminar este comentario y sus respuestas?": "Delete this comment and its replies?",
+  "Comentario eliminado": "Comment deleted",
+  "Comentario fijado": "Comment pinned",
+  "Comentario desfijado": "Comment unpinned",
+  "Escribe un comentario.": "Write a comment.",
+  "El comentario puede tener máximo 500 caracteres.": "Comments can be up to 500 characters.",
+  "No se permiten enlaces en los comentarios.": "Links aren't allowed in comments.",
+  "Vas muy rápido. Espera un momento antes de volver a comentar.": "You're going too fast. Wait a moment before commenting again.",
+  "Ya publicaste ese mismo comentario.": "You already posted that comment.",
+  "Esta publicación ya no está disponible.": "This post is no longer available.",
+  "Ese comentario ya no existe.": "That comment no longer exists.",
+  "No puedes borrar este comentario.": "You can't delete this comment.",
+  "No se pudo completar. Intenta de nuevo.": "Something went wrong. Please try again.",
+  "ahora": "now",
+  "min": "m",
+  "h": "h",
+  "d": "d",
+  "sem": "w",
+  "a": "y",
   "Estadísticas del perfil": "Profile stats",
   "Suscriptores": "Subscribers",
   "Mercado Pago (tarjeta, débito u OXXO) o PayPal. No se renueva automáticamente.": "PayPal or Mercado Pago (cards, debit or OXXO). Does not renew automatically.",
@@ -986,6 +1114,8 @@ const P = {
   eye: '<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
   trash: '<path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6"/>',
   bolt: '<path d="M13 2 3 14h9l-1 8 10-12h-9z"/>',
+  comment: '<path d="M21 11.5a8.4 8.4 0 0 1-9 8.4 9.3 9.3 0 0 1-3.9-.9L3 20.5l1.4-4.2A8 8 0 0 1 3 11.5 8.6 8.6 0 0 1 12 3a8.6 8.6 0 0 1 9 8.5z"/>',
+  send: '<path d="M12 19V5M5 12l7-7 7 7"/>',
   zoom: '<circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3M11 8v6M8 11h6"/>',
   refresh: '<path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/>', star: '<path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2L12 17.3 6.4 20.2l1.1-6.2L3 9.6l6.2-.9z"/>',
 };
@@ -1221,11 +1351,11 @@ async function fetchPosts(from, filter = "all", size = PAGE_SIZE) {
   if (filter === "paid") q = q.eq("is_free", false);
   const { data, error } = await q;
   if (error) throw error;
-  const posts = (data ?? []).map((p) => ({ ...p, likes_total: 0, post_media: [...p.post_media].sort((a, b) => a.sort - b.sort) }));
+  const posts = (data ?? []).map((p) => ({ ...p, likes_total: 0, comments_total: 0, post_media: [...p.post_media].sort((a, b) => a.sort - b.sort) }));
   if (posts.length) {
     const { data: counts } = await sb.rpc("post_like_counts", { p_ids: posts.map((p) => p.id) });
     const byId = new Map((counts ?? []).map((c) => [c.post_id, c]));
-    posts.forEach((p) => { const c = byId.get(p.id); p.likes_total = c?.likes ?? 0; p.hot = !!c?.hot; });
+    posts.forEach((p) => { const c = byId.get(p.id); p.likes_total = c?.likes ?? 0; p.hot = !!c?.hot; p.comments_total = c?.comments ?? 0; });
   }
   const canSee = (p) => state.isAdmin || state.active || (p.is_free && !!state.user);
   const paths = posts.filter(canSee).flatMap((p) => p.post_media.map((m) => m.storage_path));
@@ -1366,8 +1496,10 @@ function renderPost(p, ctx) {
     ${mediaHtml}
     <footer class="post-foot">
       <button class="act ${liked ? "liked" : ""}" data-like="${esc(p.id)}" aria-pressed="${liked}" aria-label="${tr("Me gusta")}">${ic("heart")}<span>${num(p.likes_total)}</span></button>
+      <button class="act" data-comments="${esc(p.id)}" data-n="${p.comments_total}" aria-label="${tr("Comentarios")}">${ic("comment")}<span>${num(p.comments_total)}</span></button>
       <div class="post-meta">${countsHtml(media)}</div>
     </footer>
+    <button class="post-cm-link ${p.comments_total ? "" : "hidden"}" data-comments-link="${esc(p.id)}">${p.comments_total ? cmLinkText(p.comments_total) : ""}</button>
   </article>`;
 }
 
@@ -1475,6 +1607,12 @@ function showScrollHint(show, text = "Desliza para ver el contenido") {
 function onFeedClick(e) {
   const like = e.target.closest("[data-like]");
   if (like) return toggleLike(like);
+  const cmBtn = e.target.closest("[data-comments], [data-comments-link]");
+  if (cmBtn) {
+    const id = cmBtn.dataset.comments || cmBtn.dataset.commentsLink;
+    const n = Number(cmBtn.closest(".post")?.querySelector("[data-comments]")?.dataset.n) || 0;
+    return openComments(id, n);
+  }
   const arrow = e.target.closest(".nav-arrow");
   if (arrow) {
     const car = arrow.parentElement.querySelector(".carousel");
@@ -1496,6 +1634,340 @@ function onCarouselScroll(e) {
   if (counter) counter.textContent = `${i + 1}/${n}`;
   wrap.querySelectorAll(".dots i").forEach((d, k) => d.classList.toggle("on", k === i));
 }
+
+// ═══════════════ Comentarios (panel estilo TikTok / Instagram) ═══════════════
+const CM_MAX = 500, CM_PAGE = 20, CM_REPLIES = 10;
+const CM_EMOJIS = ["😍", "🔥", "❤️", "😘", "🥵", "👏", "😈", "💋"];
+const CM_ERR = {
+  session: "Tu sesión expiró. Vuelve a iniciar sesión.",
+  banned: "Tu cuenta está suspendida.",
+  empty: "Escribe un comentario.",
+  long: "El comentario puede tener máximo 500 caracteres.",
+  links: "No se permiten enlaces en los comentarios.",
+  rate: "Vas muy rápido. Espera un momento antes de volver a comentar.",
+  duplicate: "Ya publicaste ese mismo comentario.",
+  post: "Esta publicación ya no está disponible.",
+  parent: "Ese comentario ya no existe.",
+  forbidden: "No puedes borrar este comentario.",
+  gone: "Ese comentario ya no existe.",
+};
+const cmErr = (r) => tr(CM_ERR[r] ?? "No se pudo completar. Intenta de nuevo.");
+// Color fijo para la inicial de cada usuario (como los avatares por defecto de las redes).
+const cmHue = (s) => { let h = 0; for (const ch of String(s ?? "")) h = (h * 31 + ch.codePointAt(0)) % 360; return h; };
+const cmInitial = (name, cls = "cm-av") =>
+  `<div class="${cls}" style="background:linear-gradient(135deg,hsl(${cmHue(name)} 70% 55%),hsl(${(cmHue(name) + 40) % 360} 75% 45%))" aria-hidden="true">${esc(initialOf(name))}</div>`;
+const cmAvatar = (c) => c.is_creator ? avatarImg("cm-av") : cmInitial(c.author);
+const cmShortAgo = (d) => {
+  const s = Math.max(0, (Date.now() - new Date(d)) / 1000);
+  if (s < 60) return tr("ahora");
+  for (const [sec, l] of [[31536000, "a"], [604800, "sem"], [86400, "d"], [3600, "h"], [60, "min"]]) {
+    if (s >= sec) return `${Math.floor(s / sec)} ${tr(l)}`;
+  }
+  return "";
+};
+const cmMoreLabel = (n, more) => more
+  ? tr(n === 1 ? "Ver 1 respuesta más" : "Ver {n} respuestas más", { n: num(n) })
+  : tr(n === 1 ? "Ver 1 respuesta" : "Ver {n} respuestas", { n: num(n) });
+const cmLinkText = (n) => n === 1 ? tr("Ver 1 comentario") : tr("Ver los {n} comentarios", { n: num(n) });
+const cmSkeleton = () => Array.from({ length: 4 }, () =>
+  `<div class="cm-skel"><i></i><div><i style="width:35%;height:11px;margin:.3rem 0 .5rem"></i><i style="width:85%;height:12px"></i></div></div>`).join("");
+
+let cmState = null; // panel abierto: { postId, el, cursor, done, loading, replyTo, total, restore }
+
+function cmItemHtml(c, isReply = false) {
+  const name = c.is_creator ? creator().name : c.author;
+  const canDelete = c.is_mine || state.isAdmin;
+  return `
+  <div class="cm-item" data-cid="${esc(c.id)}" data-at="${esc(c.created_at)}" data-author="${esc(name)}" ${isReply ? `data-parent="${esc(c.parent_id)}"` : ""}>
+    ${cmAvatar(c)}
+    <div class="cm-main">
+      ${c.pinned && !isReply ? `<div class="cm-pin">📌 ${tr("Fijado por {name}", { name: esc(creator().name) })}</div>` : ""}
+      <div class="cm-meta"><b>${esc(name)}</b>${c.is_creator ? `${VERIFIED}<span class="cm-tag">${tr("Creadora")}</span>` : ""}
+        <span aria-hidden="true">·</span><time datetime="${esc(c.created_at)}" title="${esc(new Date(c.created_at).toLocaleString(LOCALE))}">${cmShortAgo(c.created_at)}</time></div>
+      <p class="cm-text">${esc(c.body)}</p>
+      <div class="cm-actions">
+        <button type="button" data-creply>${tr("Responder")}</button>
+        ${c.creator_liked && !c.is_creator ? `<span class="cm-by-creator">${avatarImg("cm-mini")}<i>❤</i>${tr("por {name}", { name: esc(creator().name) })}</span>` : ""}
+        ${state.isAdmin && !isReply ? `<button type="button" data-cpin="${c.pinned ? "0" : "1"}">${c.pinned ? tr("Desfijar") : tr("Fijar")}</button>` : ""}
+        ${canDelete ? `<button type="button" class="danger" data-cdel>${tr("Eliminar")}</button>` : ""}
+      </div>
+      ${isReply ? "" : `<div class="cm-replies"></div>${c.replies > 0 ? `<button type="button" class="cm-more" data-cmore data-left="${c.replies}">${cmMoreLabel(c.replies, false)}</button>` : ""}`}
+    </div>
+    <button type="button" class="cm-like ${c.liked ? "liked" : ""}" data-clike data-n="${c.likes || 0}" aria-pressed="${!!c.liked}" aria-label="${tr("Me gusta")}">${ic("heart")}<span>${c.likes ? num(c.likes) : ""}</span></button>
+  </div>`;
+}
+
+function cmSetTotal(total) {
+  if (!cmState) return;
+  const t = cmState.total = Math.max(0, total);
+  cmState.el.querySelector("#cm-title").textContent = t === 1 ? tr("1 comentario") : tr("{n} comentarios", { n: num(t) });
+  // Mantiene al día el contador de la publicación en el feed.
+  $$(`[data-comments="${CSS.escape(cmState.postId)}"]`).forEach((b) => {
+    b.dataset.n = t;
+    const s = b.querySelector("span"); if (s) s.textContent = num(t);
+    const link = b.closest(".post")?.querySelector(".post-cm-link");
+    if (link) { link.textContent = t ? cmLinkText(t) : ""; link.classList.toggle("hidden", !t); }
+  });
+}
+
+function cmShowEmpty() {
+  const list = cmState?.el.querySelector("#cm-list");
+  if (!list || list.querySelector(".cm-item")) return;
+  list.innerHTML = `<div class="cm-empty">${ic("comment")}<b>${tr("Aún no hay comentarios")}</b><span class="small">${tr("Sé la primera persona en comentar.")}</span></div>`;
+}
+
+async function cmLoad() {
+  const s = cmState;
+  if (!s || s.loading || s.done) return;
+  s.loading = true;
+  const list = s.el.querySelector("#cm-list");
+  const { data, error } = await sb.rpc("get_comments", { p_post: s.postId, p_cursor: s.cursor, p_limit: CM_PAGE });
+  if (cmState !== s) return;
+  s.loading = false;
+  list.querySelectorAll(".cm-skel").forEach((x) => x.remove());
+  if (error) {
+    if (!list.querySelector(".cm-item")) {
+      list.innerHTML = `<div class="cm-empty"><b>${tr("No se pudieron cargar los comentarios")}</b><button class="btn btn-line btn-sm" data-cretry>${tr("Reintentar")}</button></div>`;
+    }
+    return;
+  }
+  const rows = data ?? [];
+  const fresh = rows.filter((c) => !list.querySelector(`[data-cid="${CSS.escape(c.id)}"]`));
+  list.insertAdjacentHTML("beforeend", fresh.map((c) => cmItemHtml(c)).join(""));
+  const last = rows.filter((c) => !c.pinned).at(-1);
+  if (last) s.cursor = last.created_at;
+  s.done = rows.length < CM_PAGE;
+  if (!list.querySelector(".cm-item")) cmShowEmpty();
+}
+
+async function cmLoadReplies(btn) {
+  if (btn.disabled) return;
+  const item = btn.closest(".cm-item");
+  const box = item.querySelector(".cm-replies");
+  btn.disabled = true;
+  const shown = box.querySelectorAll(".cm-item");
+  const cursor = shown.length ? shown[shown.length - 1].dataset.at : null;
+  const { data, error } = await sb.rpc("get_comments", { p_post: cmState.postId, p_parent: item.dataset.cid, p_cursor: cursor, p_limit: CM_REPLIES });
+  btn.disabled = false;
+  if (error) return toast(tr("No se pudieron cargar las respuestas"));
+  const rows = data ?? [];
+  box.insertAdjacentHTML("beforeend", rows.filter((c) => !box.querySelector(`[data-cid="${CSS.escape(c.id)}"]`)).map((c) => cmItemHtml(c, true)).join(""));
+  const left = Math.max(0, Number(btn.dataset.left) - rows.length);
+  btn.dataset.left = left;
+  if (left > 0 && rows.length === CM_REPLIES) btn.textContent = cmMoreLabel(left, true);
+  else btn.remove();
+}
+
+function cmNeedAccount() {
+  closeComments(true);
+  toast(tr("Crea una cuenta gratis para comentar"));
+  go("#/registro");
+}
+
+function cmSetReply(item) {
+  const s = cmState;
+  if (!state.user) return cmNeedAccount();
+  const bar = s.el.querySelector("#cm-replying");
+  if (!item) { s.replyTo = null; bar.classList.add("hidden"); return; }
+  s.replyTo = item.dataset.parent || item.dataset.cid;
+  bar.querySelector("b").textContent = item.dataset.author;
+  bar.classList.remove("hidden");
+  s.el.querySelector("#cm-input").focus();
+}
+
+function cmAutosize(ta) {
+  ta.style.height = "auto";
+  ta.style.height = Math.min(ta.scrollHeight, 120) + "px";
+  const n = Array.from(ta.value).length;
+  const cnt = cmState.el.querySelector("#cm-count");
+  cnt.textContent = n > CM_MAX - 100 ? `${n}/${CM_MAX}` : "";
+  cnt.classList.toggle("warn", n > CM_MAX - 30);
+  cmState.el.querySelector("#cm-send").disabled = !ta.value.trim() || n > CM_MAX;
+}
+
+async function cmSend() {
+  const s = cmState;
+  const ta = s.el.querySelector("#cm-input"), send = s.el.querySelector("#cm-send");
+  const body = ta.value.trim();
+  if (!body || send.disabled) return;
+  send.disabled = true; ta.readOnly = true;
+  const { data, error } = await sb.rpc("add_comment", { p_post: s.postId, p_body: body, p_parent: s.replyTo });
+  if (cmState !== s) return;
+  ta.readOnly = false;
+  if (error || !data?.ok) { send.disabled = false; toast(cmErr(data?.reason)); ta.focus(); return; }
+  const c = { ...data, likes: 0, replies: 0, pinned: false, author: state.profile?.username ?? "",
+              is_creator: state.isAdmin, is_mine: true, liked: false, creator_liked: false };
+  const list = s.el.querySelector("#cm-list");
+  list.querySelector(".cm-empty")?.remove();
+  let el = null;
+  if (c.parent_id) {
+    const box = list.querySelector(`[data-cid="${CSS.escape(c.parent_id)}"] .cm-replies`);
+    if (box) { box.insertAdjacentHTML("beforeend", cmItemHtml(c, true)); el = box.lastElementChild; }
+  } else {
+    const pinned = list.querySelector(".cm-pin")?.closest(".cm-item");
+    if (pinned) pinned.insertAdjacentHTML("afterend", cmItemHtml(c)); else list.insertAdjacentHTML("afterbegin", cmItemHtml(c));
+    el = list.querySelector(`[data-cid="${CSS.escape(c.id)}"]`);
+  }
+  ta.value = ""; cmAutosize(ta); cmSetReply(null);
+  cmSetTotal(s.total + 1);
+  if (el) { el.classList.add("flash"); el.scrollIntoView({ block: "nearest", behavior: "smooth" }); }
+}
+
+async function cmToggleLike(btn) {
+  if (!state.user) return cmNeedAccount();
+  const id = btn.closest(".cm-item").dataset.cid;
+  const span = btn.querySelector("span");
+  const was = btn.classList.contains("liked"), n0 = Number(btn.dataset.n) || 0;
+  const apply = (liked, n) => {
+    btn.classList.toggle("liked", liked); btn.setAttribute("aria-pressed", liked);
+    btn.dataset.n = n; span.textContent = n ? num(n) : "";
+  };
+  apply(!was, Math.max(0, n0 + (was ? -1 : 1)));
+  if (!was) { btn.classList.add("pop"); setTimeout(() => btn.classList.remove("pop"), 220); }
+  const { data, error } = await sb.rpc("toggle_comment_like", { p_id: id });
+  if (error || !data?.ok) { apply(was, n0); return toast(cmErr(data?.reason)); }
+  apply(data.liked, data.likes);
+}
+
+async function cmDelete(item) {
+  const isReply = !!item.dataset.parent;
+  if (!confirm(tr(isReply ? "¿Eliminar esta respuesta?" : "¿Eliminar este comentario y sus respuestas?"))) return;
+  const { data, error } = await sb.rpc("delete_comment", { p_id: item.dataset.cid });
+  if (error || !data?.ok) return toast(cmErr(data?.reason));
+  item.remove();
+  cmSetTotal(cmState.total - (data.removed || 1));
+  cmShowEmpty();
+  toast(tr("Comentario eliminado"));
+}
+
+async function cmPin(item, pin) {
+  const { data, error } = await sb.rpc("pin_comment", { p_id: item.dataset.cid, p_pin: pin });
+  if (error || !data?.ok) return toast(cmErr(data?.reason));
+  toast(pin ? tr("Comentario fijado") : tr("Comentario desfijado"));
+  const s = cmState; // recarga para mostrarlo hasta arriba
+  s.cursor = null; s.done = false;
+  s.el.querySelector("#cm-list").innerHTML = cmSkeleton();
+  cmLoad();
+}
+
+function openComments(postId, total = 0) {
+  if (cmState) closeComments(true);
+  const back = document.createElement("div");
+  back.className = "cm-back";
+  back.innerHTML = `
+  <section class="cm-sheet" role="dialog" aria-modal="true" aria-labelledby="cm-title">
+    <div class="cm-grab" aria-hidden="true"></div>
+    <header class="cm-head"><h2 id="cm-title"></h2>
+      <button class="icon-btn cm-x" data-cclose aria-label="${tr("Cerrar")}">${ic("close", "ic-sm")}</button></header>
+    <div class="cm-list" id="cm-list">${cmSkeleton()}</div>
+    <footer class="cm-foot">
+      ${state.user ? `
+        <div class="cm-emojis">${CM_EMOJIS.map((e) => `<button type="button" data-cemoji="${e}" aria-label="${e}">${e}</button>`).join("")}</div>
+        <div class="cm-replying hidden" id="cm-replying"><span>${tr("Respondiendo a")} <b></b></span>
+          <button type="button" data-cnoreply aria-label="${tr("Cancelar respuesta")}">${ic("close", "ic-xs")}</button></div>
+        <form class="cm-form" id="cm-form">
+          ${state.isAdmin ? avatarImg("cm-av") : cmInitial(state.profile?.username)}
+          <div class="cm-field">
+            <textarea id="cm-input" rows="1" maxlength="600" placeholder="${tr("Agrega un comentario…")}" aria-label="${tr("Escribe un comentario")}" enterkeyhint="send"></textarea>
+            <button class="cm-send" id="cm-send" type="submit" disabled aria-label="${tr("Publicar comentario")}">${ic("send")}</button>
+          </div>
+        </form>
+        <div class="cm-count" id="cm-count" aria-live="polite"></div>`
+      : `<div class="cm-guest"><p>${tr("Crea una cuenta gratis para comentar")}</p>
+          <button class="btn btn-accent btn-sm" data-cjoin>${tr("Crear cuenta")}</button></div>`}
+    </footer>
+  </section>`;
+  document.body.append(back);
+  const prevOverflow = document.body.style.overflow;
+  document.body.style.overflow = "hidden";
+  const opener = document.activeElement;
+  cmState = { postId, el: back, cursor: null, done: false, loading: false, replyTo: null, total,
+    restore: () => { document.body.style.overflow = prevOverflow; opener?.focus?.({ preventScroll: true }); } };
+  cmSetTotal(total);
+  requestAnimationFrame(() => requestAnimationFrame(() => back.classList.add("open")));
+
+  const list = back.querySelector("#cm-list");
+  list.addEventListener("scroll", () => { if (list.scrollTop + list.clientHeight > list.scrollHeight - 300) cmLoad(); }, { passive: true });
+
+  back.addEventListener("click", (e) => {
+    if (e.target === back || e.target.closest("[data-cclose]")) return closeComments();
+    if (e.target.closest("[data-cjoin]")) return cmNeedAccount();
+    if (e.target.closest("[data-cretry]")) { list.innerHTML = cmSkeleton(); cmState.done = false; return cmLoad(); }
+    if (e.target.closest("[data-cnoreply]")) return cmSetReply(null);
+    const emo = e.target.closest("[data-cemoji]");
+    if (emo) {
+      const ta = back.querySelector("#cm-input");
+      const a = ta.selectionStart ?? ta.value.length, b = ta.selectionEnd ?? a;
+      ta.value = ta.value.slice(0, a) + emo.dataset.cemoji + ta.value.slice(b);
+      ta.focus(); ta.selectionStart = ta.selectionEnd = a + emo.dataset.cemoji.length;
+      return cmAutosize(ta);
+    }
+    const item = e.target.closest(".cm-item");
+    if (!item) return;
+    const like = e.target.closest("[data-clike]");
+    if (like) return cmToggleLike(like);
+    if (e.target.closest("[data-creply]")) return cmSetReply(item);
+    if (e.target.closest("[data-cdel]")) return cmDelete(item);
+    const pin = e.target.closest("[data-cpin]");
+    if (pin) return cmPin(item, pin.dataset.cpin === "1");
+    const more = e.target.closest("[data-cmore]");
+    if (more) return cmLoadReplies(more);
+  });
+  // Doble toque sobre un comentario = me gusta (como en las redes).
+  list.addEventListener("dblclick", (e) => {
+    const item = e.target.closest(".cm-item");
+    if (!item || e.target.closest("button")) return;
+    const btn = item.querySelector(":scope > [data-clike]");
+    if (btn && !btn.classList.contains("liked")) cmToggleLike(btn);
+  });
+
+  const form = back.querySelector("#cm-form");
+  if (form) {
+    const ta = back.querySelector("#cm-input");
+    ta.addEventListener("input", () => cmAutosize(ta));
+    ta.addEventListener("keydown", (e) => {
+      // En computadora Enter publica (Shift+Enter = nueva línea); en celular Enter es salto de línea.
+      if (e.key === "Enter" && !e.shiftKey && !e.isComposing && matchMedia("(hover: hover)").matches) { e.preventDefault(); cmSend(); }
+    });
+    form.addEventListener("submit", (e) => { e.preventDefault(); cmSend(); });
+  }
+
+  // Deslizar hacia abajo desde la barrita o el título para cerrar (celular).
+  const sheet = back.querySelector(".cm-sheet");
+  let y0 = null, dy = 0;
+  [back.querySelector(".cm-grab"), back.querySelector(".cm-head")].forEach((h) => {
+    h.addEventListener("pointerdown", (e) => {
+      if (e.target.closest("button") || e.pointerType === "mouse") return;
+      y0 = e.clientY; dy = 0; sheet.style.transition = "none"; h.setPointerCapture(e.pointerId);
+    });
+    h.addEventListener("pointermove", (e) => {
+      if (y0 === null) return;
+      dy = Math.max(0, e.clientY - y0); sheet.style.transform = `translateY(${dy}px)`;
+    });
+    const end = () => {
+      if (y0 === null) return;
+      y0 = null; sheet.style.transition = ""; sheet.style.transform = "";
+      if (dy > 110) closeComments();
+    };
+    h.addEventListener("pointerup", end);
+    h.addEventListener("pointercancel", end);
+  });
+
+  cmLoad();
+  if (matchMedia("(hover: hover)").matches) setTimeout(() => back.querySelector("#cm-input")?.focus({ preventScroll: true }), 320);
+}
+
+function closeComments(instant = false) {
+  const s = cmState;
+  if (!s) return;
+  cmState = null;
+  s.restore();
+  if (instant) return s.el.remove();
+  s.el.classList.remove("open");
+  setTimeout(() => s.el.remove(), 300);
+}
+document.addEventListener("keydown", (e) => { if (e.key === "Escape" && cmState) closeComments(); });
+window.addEventListener("hashchange", () => { if (cmState) closeComments(true); });
 
 async function toggleLike(btn) {
   if (!state.user) { toast(tr("Crea una cuenta para dar me gusta")); return go("#/registro"); }
@@ -2147,7 +2619,7 @@ async function viewAdmin(params, alive) {
   await loadSite();
   if (!alive()) return;
   const tab = params.get("t") || "resumen";
-  const tabs = [["resumen", "Resumen"], ["usuarios", "Usuarios"], ["origen", "Origen"], ["publicar", "Publicar"], ["lista", "Publicaciones"], ["perfil", "Perfil"], ["bitacora", "Bitácora"]];
+  const tabs = [["resumen", "Resumen"], ["usuarios", "Usuarios"], ["origen", "Origen"], ["publicar", "Publicar"], ["lista", "Publicaciones"], ["comentarios", "Comentarios"], ["perfil", "Perfil"], ["bitacora", "Bitácora"]];
   app.innerHTML = `
   <div class="page">
     <div class="row between wrap-row" style="margin-bottom:1rem">
@@ -2162,6 +2634,7 @@ async function viewAdmin(params, alive) {
     if (tab === "origen") return await adminSources(alive);
     if (tab === "publicar") return adminPublish();
     if (tab === "lista") return await adminList(alive);
+    if (tab === "comentarios") return await adminComments(alive);
     if (tab === "perfil") return adminProfile();
     if (tab === "bitacora") return await adminAudit(alive);
     return await adminOverview(alive);
@@ -2523,6 +2996,36 @@ async function openUserDrawer(id, onChange) {
 }
 
 // ─── Bitácora ─────────────────────────────────────────────
+// Moderación: los comentarios más recientes de todo el sitio.
+async function adminComments(alive) {
+  const rows = await rpc("admin_recent_comments", { p_limit: 200 });
+  if (!alive()) return;
+  const body = $("#admin-body");
+  body.innerHTML = `<div class="card pad">
+    <div class="row between wrap-row" style="margin-bottom:.8rem">
+      <p class="small mute">Últimos ${rows.length} comentarios. Puedes borrarlos o abrir al usuario para suspenderlo (sus comentarios se ocultan al suspenderlo).</p>
+    </div>
+    ${rows.length ? `<div class="table-wrap"><table><thead><tr><th>Fecha</th><th>Usuario</th><th>Comentario</th><th class="hide-m">Publicación</th><th></th></tr></thead><tbody>
+      ${rows.map((c) => `<tr data-row="${esc(c.id)}">
+        <td class="small" style="white-space:nowrap">${fdatetime(c.created_at)}</td>
+        <td class="small">${c.is_creator ? `<b>${esc(creator().name)}</b>` : `<a href="#" style="color:var(--accent);font-weight:700" data-user="${esc(c.user_id)}">${esc(c.username)}</a>`}
+          ${c.is_banned ? `<span class="pill pill-off" style="margin-left:.3rem">Suspendido</span>` : ""}</td>
+        <td class="small" style="max-width:340px;white-space:pre-wrap;overflow-wrap:anywhere">${c.parent_id ? `<span class="xs mute">↳ respuesta · </span>` : ""}${esc(c.body)}${c.likes ? `<span class="xs mute"> · ❤ ${c.likes}</span>` : ""}</td>
+        <td class="xs mute hide-m" style="max-width:160px">${esc(c.post_caption || "(sin descripción)")}</td>
+        <td><button class="icon-btn" data-del="${esc(c.id)}" title="Borrar comentario" aria-label="Borrar comentario">${ic("trash", "ic-sm")}</button></td></tr>`).join("")}
+      </tbody></table></div>` : `<div class="empty">${ic("comment")}<p>Aún no hay comentarios.</p></div>`}</div>`;
+  body.addEventListener("click", async (e) => {
+    const u = e.target.closest("[data-user]");
+    if (u) { e.preventDefault(); return openUserDrawer(u.dataset.user); }
+    const d = e.target.closest("[data-del]");
+    if (!d || !confirm("¿Borrar este comentario? Si tiene respuestas también se borran.")) return;
+    const { data, error } = await sb.rpc("delete_comment", { p_id: d.dataset.del });
+    if (error || !data?.ok) return toast("No se pudo borrar el comentario");
+    d.closest("tr").remove();
+    toast("Comentario borrado");
+  });
+}
+
 async function adminAudit(alive) {
   const rows = await rpc("admin_audit_list", { p_limit: 200 });
   if (!alive()) return;
