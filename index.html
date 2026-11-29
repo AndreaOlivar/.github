@@ -472,16 +472,79 @@
   .shop-gifts { display: grid; grid-template-columns: repeat(4, 1fr); gap: .5rem; }
   @media (min-width: 620px) { .shop-gifts { grid-template-columns: repeat(6, 1fr); } }
   .shop-gift { display: flex; flex-direction: column; align-items: center; gap: .1rem; padding: .7rem .3rem; border-radius: 14px; background: var(--bg-2); border: 1px solid var(--line); text-align: center; min-width: 0; }
-  .shop-gift span { font-size: 1.9rem; line-height: 1.15; }
+  .shop-gift span { font-size: 2.5rem; line-height: 1.15; }
   .shop-gift small { font-size: .7rem; font-weight: 700; color: var(--text-2); max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .shop-gift b { display: inline-flex; align-items: center; gap: .2rem; font-size: .72rem; color: #d98a0b; }
   .shop-hist { display: flex; align-items: center; gap: .75rem; padding: .65rem 0; border-bottom: 1px solid var(--line); }
   .shop-hist:last-child { border-bottom: 0; }
-  .shop-hist .h-ic { width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; background: var(--bg-2); font-size: 1.1rem; flex: none; }
+  .shop-hist .h-ic { width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; background: var(--bg-2); font-size: 1.5rem; flex: none; }
   .shop-hist .h-d { font-weight: 800; font-variant-numeric: tabular-nums; display: inline-flex; align-items: center; gap: .25rem; }
   .shop-hist .h-d.plus { color: #16a34a; }
   .shop-done { display: flex; align-items: center; gap: .8rem; padding: 1rem; border-radius: 16px; background: var(--ok-soft); color: var(--ok); margin-top: 1rem; }
   .shop-done b { color: var(--text); display: block; }
+
+
+  /* ═══ Regalos dibujados (SVG) ═══ */
+  svg.ga { display: block; width: 1em; height: 1em; overflow: visible; }
+  svg.ga * { transform-box: view-box; }
+  .ga-emoji { display: inline-block; line-height: 1; }
+  .ga .ga-tw { opacity: .75; }
+  /* Movimiento: solo cuando el regalo está "vivo" (en grande, seleccionado o al pasar el mouse) */
+  .ga-live .ga-sway, svg.ga.ga-live .ga-sway { animation: ga-sway 3.2s ease-in-out infinite; }
+  .ga-live .ga-breathe, svg.ga.ga-live .ga-breathe { animation: ga-breathe 3.2s ease-in-out infinite; }
+  .ga-live .ga-glow, svg.ga.ga-live .ga-glow { animation: ga-glow 3s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+  .ga-live .ga-leaf-l, svg.ga.ga-live .ga-leaf-l { transform-origin: 100px 154px; animation: ga-leaf 3.2s ease-in-out infinite; }
+  .ga-live .ga-leaf-r, svg.ga.ga-live .ga-leaf-r { transform-origin: 101px 170px; animation: ga-leaf 3.2s ease-in-out .4s infinite reverse; }
+  .ga-live .ga-tw, svg.ga.ga-live .ga-tw { transform-box: fill-box; transform-origin: center; animation: ga-tw 1.7s ease-in-out infinite; }
+  .ga-live .ga-beat, svg.ga.ga-live .ga-beat { animation: ga-beat 1s ease-in-out infinite; }
+  .ga-live .ga-float, svg.ga.ga-live .ga-float { animation: ga-float 2.8s ease-in-out infinite; }
+  .ga-live .ga-float-slow, svg.ga.ga-live .ga-float-slow { animation: ga-float 3.6s ease-in-out infinite; }
+  .ga-live .ga-pucker, svg.ga.ga-live .ga-pucker { animation: ga-pucker 1.6s ease-in-out infinite; }
+  .ga-live .ga-flicker, svg.ga.ga-live .ga-flicker { animation: ga-flicker .9s ease-in-out infinite alternate; }
+  .ga-live .ga-ember, svg.ga.ga-live .ga-ember { transform-box: fill-box; animation: ga-ember 1.6s ease-out infinite; }
+  .ga-live .ga-steam path, svg.ga.ga-live .ga-steam path { animation: ga-steam 2.2s ease-in-out infinite; }
+  .ga-live .ga-steam path:nth-child(2), svg.ga.ga-live .ga-steam path:nth-child(2) { animation-delay: .5s; }
+  .ga-live .ga-steam path:nth-child(3), svg.ga.ga-live .ga-steam path:nth-child(3) { animation-delay: 1s; }
+  .ga-live .ga-bubbles circle, svg.ga.ga-live .ga-bubbles circle { transform-box: fill-box; animation: ga-bubble 1.6s ease-out infinite; }
+  .ga-live .ga-wobble, svg.ga.ga-live .ga-wobble { animation: ga-wobble 2.4s ease-in-out infinite; }
+  .ga-live .ga-blink, svg.ga.ga-live .ga-blink { animation: ga-blink 4s ease-in-out infinite; }
+  .ga-live .ga-sweep, svg.ga.ga-live .ga-sweep { animation: ga-sweep 2.8s ease-in-out infinite; }
+  .ga-live .ga-bounce, svg.ga.ga-live .ga-bounce { animation: ga-bounce .45s ease-in-out infinite; }
+  .ga-live .ga-spin, svg.ga.ga-live .ga-spin { transform-box: fill-box; transform-origin: center; animation: ga-spin .35s linear infinite; }
+  .ga-live .ga-speed line, svg.ga.ga-live .ga-speed line { animation: ga-speed .6s linear infinite; }
+  .ga-live .ga-beam, svg.ga.ga-live .ga-beam { animation: ga-beam 1.2s ease-in-out infinite; }
+  .ga-live .ga-bob, svg.ga.ga-live .ga-bob { animation: ga-bob 2.6s ease-in-out infinite; }
+  .ga-live .ga-flag, svg.ga.ga-live .ga-flag { transform-box: fill-box; transform-origin: left center; animation: ga-flag .8s ease-in-out infinite alternate; }
+  .ga-live .ga-windows, svg.ga.ga-live .ga-windows { animation: ga-windows 2s ease-in-out infinite; }
+  @keyframes ga-sway { 0%, 100% { transform: rotate(-3deg); } 50% { transform: rotate(3deg); } }
+  @keyframes ga-breathe { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.05); } }
+  @keyframes ga-glow { 0%, 100% { opacity: .55; transform: scale(.95); } 50% { opacity: 1; transform: scale(1.08); } }
+  @keyframes ga-leaf { 0%, 100% { transform: rotate(0); } 50% { transform: rotate(-6deg); } }
+  @keyframes ga-tw { 0%, 100% { opacity: 0; transform: scale(.3) rotate(0); } 50% { opacity: 1; transform: scale(1) rotate(45deg); } }
+  @keyframes ga-beat { 0%, 100% { transform: scale(1); } 15% { transform: scale(1.12); } 30% { transform: scale(.98); } 45% { transform: scale(1.08); } 60% { transform: scale(1); } }
+  @keyframes ga-float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-7px); } }
+  @keyframes ga-pucker { 0%, 100% { transform: scale(1); } 40% { transform: scale(.9, 1.08); } 55% { transform: scale(1.06, .96); } }
+  @keyframes ga-flicker { 0% { transform: scale(1, 1) skewX(0); } 50% { transform: scale(1.03, .95) skewX(-2deg); } 100% { transform: scale(.97, 1.05) skewX(2deg); } }
+  @keyframes ga-ember { 0% { transform: translateY(0); opacity: 1; } 100% { transform: translateY(-30px); opacity: 0; } }
+  @keyframes ga-steam { 0% { transform: translateY(6px); opacity: 0; } 40% { opacity: .7; } 100% { transform: translateY(-14px); opacity: 0; } }
+  @keyframes ga-bubble { 0% { transform: translateY(10px) scale(.6); opacity: 0; } 30% { opacity: 1; } 100% { transform: translateY(-26px) scale(1.1); opacity: 0; } }
+  @keyframes ga-wobble { 0%, 100% { transform: rotate(-4deg); } 50% { transform: rotate(4deg); } }
+  @keyframes ga-blink { 0%, 44%, 52%, 100% { transform: scaleY(1); } 48% { transform: scaleY(.1); } }
+  @keyframes ga-sweep { 0%, 35% { transform: translateX(-140px) skewX(-20deg); } 70%, 100% { transform: translateX(170px) skewX(-20deg); } }
+  @keyframes ga-bounce { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-1.6px); } }
+  @keyframes ga-spin { to { transform: rotate(360deg); } }
+  @keyframes ga-speed { 0% { transform: translateX(30px); opacity: 0; } 30% { opacity: 1; } 100% { transform: translateX(-40px); opacity: 0; } }
+  @keyframes ga-beam { 0%, 100% { opacity: .55; } 50% { opacity: 1; } }
+  @keyframes ga-bob { 0%, 100% { transform: translateY(0) rotate(-1.5deg); } 50% { transform: translateY(-5px) rotate(1.5deg); } }
+  @keyframes ga-flag { from { transform: scaleX(1) skewY(0); } to { transform: scaleX(.85) skewY(-8deg); } }
+  @keyframes ga-windows { 0%, 100% { filter: brightness(1); } 50% { filter: brightness(1.35) drop-shadow(0 0 4px #ffd34d); } }
+  @media (prefers-reduced-motion: reduce) { .ga * { animation: none !important; } }
+  .ga .ga-beam, .ga .ga-speed { display: none; }
+  .ga-live .ga .ga-beam, .ga-live .ga .ga-speed, svg.ga.ga-live .ga-beam, svg.ga.ga-live .ga-speed { display: inline; }
+  .gf-emo { font-size: 2.35rem !important; }
+  svg.ga.ga-inline { display: inline-block; vertical-align: -.2em; width: 1.25em; height: 1.25em; }
+  .cm-gift-btn svg.ga { width: 2rem; height: 2rem; margin-top: -2px; }
+  .cm-gift-btn .ga-glow, .cm-gift-btn .ga-tw, svg.ga-inline .ga-glow, svg.ga-inline .ga-tw, .cm-gift-btn ellipse[fill='url(#ga-shadow)'], svg.ga-inline ellipse[fill='url(#ga-shadow)'] { display: none; }
 
   /* ═══ Animaciones de regalos por nivel ═══ */
   .gfx { position: fixed; inset: 0; z-index: 130; pointer-events: none; overflow: hidden; transition: opacity .35s; }
@@ -531,6 +594,7 @@
   .gfx.t4 .gfx-kicker { background: linear-gradient(135deg, #fff1b8, #ffd34d 35%, #f5a623 70%, #b45309); color: #3b2500; box-shadow: 0 6px 26px rgb(245 166 35 / .6); font-size: .8rem; }
   .gfx-kicker::after { content: ""; position: absolute; inset: 0; background: linear-gradient(105deg, transparent 35%, rgb(255 255 255 / .75) 50%, transparent 65%);
     transform: translateX(-120%); animation: gfx-sweep 1.4s ease .9s 2; }
+  .gfx-kicker svg.ga { display: inline-block; vertical-align: -.15em; margin: 0 .3rem; }
   .gfx-title b { display: block; margin-top: .55rem; font-size: 1.35rem; font-weight: 900; letter-spacing: -.01em; text-shadow: 0 3px 18px rgb(0 0 0 / .6); }
   .gfx.t4 .gfx-title b { font-size: 1.55rem; background: linear-gradient(180deg, #fff, #ffe58a); -webkit-background-clip: text; background-clip: text; color: transparent; filter: drop-shadow(0 3px 12px rgb(0 0 0 / .6)); }
   .gfx-title small { display: inline-flex; align-items: center; gap: .3rem; margin-top: .3rem; font-size: .95rem; font-weight: 800; color: #ffe58a; }
@@ -2106,6 +2170,338 @@ const packTotal = (p) => p.coins + p.bonus;
 const packPrice = (p) => (REGION === "MX" ? mxn(Number(p.price_mxn)) : usd(Number(p.price_usd)));
 const coinAmount = (n) => `<span class="coin-chip">${COIN}${num(n)}</span>`;
 
+// ─── Regalos dibujados a mano (SVG): se ven igual en todos los dispositivos ───
+// Degradados compartidos (se insertan una sola vez en la página).
+const GIFT_DEFS = `<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
+<radialGradient id="ga-glow-pink"><stop offset="0" stop-color="#ff5c8a" stop-opacity=".55"/><stop offset="1" stop-color="#ff5c8a" stop-opacity="0"/></radialGradient>
+<radialGradient id="ga-glow-gold"><stop offset="0" stop-color="#ffd34d" stop-opacity=".55"/><stop offset="1" stop-color="#ffd34d" stop-opacity="0"/></radialGradient>
+<radialGradient id="ga-glow-blue"><stop offset="0" stop-color="#7cc8ff" stop-opacity=".55"/><stop offset="1" stop-color="#7cc8ff" stop-opacity="0"/></radialGradient>
+<radialGradient id="ga-glow-fire"><stop offset="0" stop-color="#ff8a00" stop-opacity=".55"/><stop offset="1" stop-color="#ff8a00" stop-opacity="0"/></radialGradient>
+<radialGradient id="ga-shadow"><stop offset="0" stop-color="#000" stop-opacity=".5"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
+<linearGradient id="ga-shine" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".85"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+<radialGradient id="ga-r-cup" cx="50%" cy="35%" r="70%"><stop offset="0" stop-color="#ff5c8a"/><stop offset=".55" stop-color="#d81b60"/><stop offset="1" stop-color="#6d0a2c"/></radialGradient>
+<linearGradient id="ga-r-petal" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff7aa2"/><stop offset=".6" stop-color="#e0245e"/><stop offset="1" stop-color="#8e0f3a"/></linearGradient>
+<linearGradient id="ga-r-front" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffb3c9"/><stop offset=".45" stop-color="#ff5c8a"/><stop offset="1" stop-color="#c2185b"/></linearGradient>
+<linearGradient id="ga-leaf" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9be58f"/><stop offset=".5" stop-color="#3fa34d"/><stop offset="1" stop-color="#1d5e26"/></linearGradient>
+<linearGradient id="ga-stem" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#1f6b2a"/><stop offset=".5" stop-color="#4caf50"/><stop offset="1" stop-color="#1f6b2a"/></linearGradient>
+<linearGradient id="ga-gold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff6c2"/><stop offset=".25" stop-color="#ffd84d"/><stop offset=".65" stop-color="#f5a623"/><stop offset="1" stop-color="#a8650a"/></linearGradient>
+<linearGradient id="ga-gold-side" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#000" stop-opacity=".28"/><stop offset=".35" stop-color="#000" stop-opacity="0"/><stop offset=".65" stop-color="#fff" stop-opacity=".18"/><stop offset="1" stop-color="#000" stop-opacity=".3"/></linearGradient>
+<linearGradient id="ga-band" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe27a"/><stop offset=".5" stop-color="#e8961a"/><stop offset="1" stop-color="#8f5208"/></linearGradient>
+<radialGradient id="ga-ruby" cx="40%" cy="35%" r="65%"><stop offset="0" stop-color="#ff9ab5"/><stop offset=".45" stop-color="#e0245e"/><stop offset="1" stop-color="#6d0a2c"/></radialGradient>
+<radialGradient id="ga-sapph" cx="40%" cy="35%" r="65%"><stop offset="0" stop-color="#a5d8ff"/><stop offset=".45" stop-color="#2f80ed"/><stop offset="1" stop-color="#0b2e6b"/></radialGradient>
+<radialGradient id="ga-emer" cx="40%" cy="35%" r="65%"><stop offset="0" stop-color="#b9f6ca"/><stop offset=".45" stop-color="#1fae6a"/><stop offset="1" stop-color="#0a4a2b"/></radialGradient>
+<radialGradient id="ga-pearl" cx="35%" cy="30%" r="70%"><stop offset="0" stop-color="#fff"/><stop offset=".6" stop-color="#f3e7ff"/><stop offset="1" stop-color="#b9a7c9"/></radialGradient>
+<clipPath id="ga-crown-clip"><path d="M42 132 L36 72 L58 100 L70 50 L87 92 L100 34 L113 92 L130 50 L142 100 L164 72 L158 132 Z"/><rect x="34" y="122" width="132" height="34" rx="9"/></clipPath>
+<linearGradient id="ga-paint" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff8fb0"/><stop offset=".3" stop-color="#ff3d73"/><stop offset=".7" stop-color="#d0154f"/><stop offset="1" stop-color="#6e0a2a"/></linearGradient>
+<linearGradient id="ga-glass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4b3a7a"/><stop offset=".55" stop-color="#1b1233"/><stop offset="1" stop-color="#0b0716"/></linearGradient>
+<radialGradient id="ga-rim" cx="40%" cy="35%" r="65%"><stop offset="0" stop-color="#fff"/><stop offset=".5" stop-color="#c9ccd6"/><stop offset="1" stop-color="#6b7080"/></radialGradient>
+<linearGradient id="ga-beam" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff6c4" stop-opacity=".9"/><stop offset="1" stop-color="#fff6c4" stop-opacity="0"/></linearGradient>
+<radialGradient id="ga-heart" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#ffc2d6"/><stop offset=".45" stop-color="#ff3d7f"/><stop offset="1" stop-color="#a50e45"/></radialGradient>
+<linearGradient id="ga-lip-top" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff6f98"/><stop offset="1" stop-color="#c2185b"/></linearGradient>
+<linearGradient id="ga-lip-bot" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff4f7f"/><stop offset=".6" stop-color="#d81b60"/><stop offset="1" stop-color="#7a0a2a"/></linearGradient>
+<linearGradient id="ga-fire-o" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#d7263d"/><stop offset=".55" stop-color="#ff5a2c"/><stop offset="1" stop-color="#ff9f43"/></linearGradient>
+<linearGradient id="ga-fire-m" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#ff7a00"/><stop offset="1" stop-color="#ffd34d"/></linearGradient>
+<linearGradient id="ga-fire-i" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#fff3b0"/><stop offset="1" stop-color="#ffffff"/></linearGradient>
+<linearGradient id="ga-cup" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#c2185b"/><stop offset=".35" stop-color="#ff5c8a"/><stop offset=".7" stop-color="#ff8fb0"/><stop offset="1" stop-color="#d81b60"/></linearGradient>
+<radialGradient id="ga-coffee" cx="45%" cy="40%" r="60%"><stop offset="0" stop-color="#9a5a2c"/><stop offset="1" stop-color="#4a2410"/></radialGradient>
+<linearGradient id="ga-saucer" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#e9cfdb"/></linearGradient>
+<linearGradient id="ga-bottle" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#0c2a1b"/><stop offset=".35" stop-color="#2a7a4e"/><stop offset=".55" stop-color="#1f5b3a"/><stop offset="1" stop-color="#081d12"/></linearGradient>
+<linearGradient id="ga-label" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd6e2"/><stop offset="1" stop-color="#ff8fb0"/></linearGradient>
+<radialGradient id="ga-bear" cx="40%" cy="35%" r="70%"><stop offset="0" stop-color="#e8b07a"/><stop offset=".6" stop-color="#c07a40"/><stop offset="1" stop-color="#7d4720"/></radialGradient>
+<radialGradient id="ga-bear-l" cx="45%" cy="40%" r="65%"><stop offset="0" stop-color="#fff0dc"/><stop offset="1" stop-color="#e9c39b"/></radialGradient>
+<linearGradient id="ga-wrap" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#e0245e"/><stop offset=".45" stop-color="#ff8fb0"/><stop offset="1" stop-color="#c2185b"/></linearGradient>
+<linearGradient id="ga-wrap-b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff0f5"/><stop offset="1" stop-color="#ffc1d6"/></linearGradient>
+<radialGradient id="ga-mini-red" cx="40%" cy="35%" r="70%"><stop offset="0" stop-color="#ff6f98"/><stop offset="1" stop-color="#a3123f"/></radialGradient>
+<radialGradient id="ga-mini-pink" cx="40%" cy="35%" r="70%"><stop offset="0" stop-color="#ffd0de"/><stop offset="1" stop-color="#ff5c8a"/></radialGradient>
+<radialGradient id="ga-mini-white" cx="40%" cy="35%" r="70%"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#ffc1d6"/></radialGradient>
+<clipPath id="ga-dia-clip"><path d="M30 78 L66 44 L134 44 L170 78 L100 176 Z"/></clipPath>
+<linearGradient id="ga-hull" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#d9dbe6"/></linearGradient>
+<linearGradient id="ga-yglass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3a5a9a"/><stop offset=".6" stop-color="#14204a"/><stop offset="1" stop-color="#0a1230"/></linearGradient>
+<linearGradient id="ga-wall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff5f9"/><stop offset="1" stop-color="#f1bfd2"/></linearGradient>
+<linearGradient id="ga-wall-s" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#e7a9c0"/><stop offset=".5" stop-color="#fff5f9"/><stop offset="1" stop-color="#e7a9c0"/></linearGradient>
+<linearGradient id="ga-roof" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#c2185b"/><stop offset=".45" stop-color="#ff7aa2"/><stop offset="1" stop-color="#a3123f"/></linearGradient>
+<linearGradient id="ga-door" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8b5cf6"/><stop offset="1" stop-color="#3b1a78"/></linearGradient>
+<radialGradient id="ga-win" cx="50%" cy="60%" r="60%"><stop offset="0" stop-color="#fff6c4"/><stop offset="1" stop-color="#ffb020"/></radialGradient>
+<symbol id="ga-sparkle" viewBox="-10 -10 20 20"><path d="M0 -10 C 1.2 -2.4, 2.4 -1.2, 10 0 C 2.4 1.2, 1.2 2.4, 0 10 C -1.2 2.4, -2.4 1.2, -10 0 C -2.4 -1.2, -1.2 -2.4, 0 -10 Z"/></symbol>
+<symbol id="ga-mini-heart" viewBox="0 0 20 18"><path d="M10 18 C 4 13, 0 10, 0 5 C 0 2, 2 0, 5 0 C 7 0, 9 1, 10 3 C 11 1, 13 0, 15 0 C 18 0, 20 2, 20 5 C 20 10, 16 13, 10 18 Z" fill="#ff5c8a"/></symbol>
+<symbol id="ga-minirose" viewBox="-20 -20 40 40"><circle r="18"/><path d="M-12 -4 C -10 -14, 10 -14, 12 -4 C 6 -9, -6 -9, -12 -4 Z" fill="#fff" opacity=".35"/>
+  <path d="M0 -8 C 7 -8, 9 0, 3 3 C -3 6, -8 0, -4 -4 C -2 -6, 3 -5, 2 -1" stroke="#6d0a2c" stroke-width="2" fill="none" stroke-linecap="round" opacity=".75"/>
+  <path d="M-15 4 C -10 14, 10 14, 15 4" stroke="#fff" stroke-opacity=".45" stroke-width="1.6" fill="none"/></symbol>
+</defs></svg>`;
+
+const SPK = (x, y, s, d = 0) => `<use href="#ga-sparkle" x="${x}" y="${y}" width="${s}" height="${s}" class="ga-tw" fill="#fff" style="animation-delay:${d}s"/>`;
+const WHEEL = (x) => `<g transform="translate(${x} 138)"><circle r="19" fill="#17171d"/><circle r="16.5" fill="none" stroke="#2c2c36" stroke-width="3"/>
+  <g class="ga-spin"><circle r="11.5" fill="url(#ga-rim)"/><path d="M0 -11 L 2 -3 L -2 -3 Z M0 11 L 2 3 L -2 3 Z M-11 0 L -3 2 L -3 -2 Z M11 0 L 3 2 L 3 -2 Z M-7.8 -7.8 L -1 -3.4 L -3.4 -1 Z M7.8 7.8 L 1 3.4 L 3.4 1 Z M7.8 -7.8 L 3.4 -1 L 1 -3.4 Z M-7.8 7.8 L -3.4 1 L -1 3.4 Z" fill="#555a68"/><circle r="3.4" fill="#ff3d73"/></g></g>`;
+
+const GIFT_ART = {
+  rosa: `<circle class="ga-glow" cx="100" cy="86" r="72" fill="url(#ga-glow-pink)"/>
+    <path d="M100 126 C 97 148, 104 168, 99 194" stroke="url(#ga-stem)" stroke-width="6.5" stroke-linecap="round" fill="none"/>
+    <path d="M101 144 l -7 -5 M99 176 l 7 -5" stroke="#2e7d32" stroke-width="3" stroke-linecap="round"/>
+    <g class="ga-leaf-l"><path d="M100 154 C 82 138, 58 142, 48 162 C 70 172, 90 168, 100 154 Z" fill="url(#ga-leaf)"/><path d="M98 155 C 82 154, 64 158, 52 162" stroke="#d7f5cf" stroke-opacity=".65" stroke-width="1.6" fill="none"/></g>
+    <g class="ga-leaf-r"><path d="M101 170 C 120 152, 144 156, 152 174 C 132 184, 112 182, 101 170 Z" fill="url(#ga-leaf)"/><path d="M103 171 C 118 169, 136 171, 148 174" stroke="#d7f5cf" stroke-opacity=".65" stroke-width="1.6" fill="none"/></g>
+    <g class="ga-sway" style="transform-origin:100px 130px"><g class="ga-breathe" style="transform-origin:100px 92px">
+      <path d="M84 116 L 100 134 L 116 116 L 108 120 L 100 112 L 92 120 Z" fill="#2f8a3b"/>
+      <path d="M100 44 C 74 30, 44 44, 42 74 C 40 98, 58 114, 80 118 C 70 98, 72 66, 100 44 Z" fill="url(#ga-r-petal)"/>
+      <path d="M100 44 C 126 30, 156 44, 158 74 C 160 98, 142 114, 120 118 C 130 98, 128 66, 100 44 Z" fill="url(#ga-r-petal)"/>
+      <path d="M48 70 C 52 54, 66 44, 82 42 M152 70 C 148 54, 134 44, 118 42" stroke="#ffc1d6" stroke-opacity=".7" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+      <path d="M72 74 C 70 48, 130 48, 128 74 C 128 96, 114 108, 100 108 C 86 108, 72 96, 72 74 Z" fill="url(#ga-r-cup)"/>
+      <path d="M78 66 C 82 50, 118 50, 122 66 C 114 58, 86 58, 78 66 Z" fill="#ff86a8"/>
+      <path d="M90 64 C 96 55, 113 59, 109 69 C 105 78, 91 76, 95 67 C 97 63, 104 64, 103 69" stroke="#6d0a2c" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+      <path d="M84 66 C 80 84, 92 96, 110 94 M118 64 C 124 80, 116 94, 98 98" stroke="#8e0f3a" stroke-width="2" fill="none" stroke-linecap="round" opacity=".8"/>
+      <path d="M100 116 C 74 118, 54 100, 56 78 C 64 94, 80 100, 96 98 C 94 106, 96 112, 100 116 Z" fill="url(#ga-r-front)"/>
+      <path d="M100 116 C 126 118, 146 100, 144 78 C 136 94, 120 100, 104 98 C 106 106, 104 112, 100 116 Z" fill="url(#ga-r-front)"/>
+      <path d="M76 104 C 82 126, 118 126, 124 104 C 114 114, 86 114, 76 104 Z" fill="url(#ga-r-front)"/>
+      <path d="M78 105 C 88 114, 112 114, 122 105" stroke="#fff0f5" stroke-opacity=".35" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+      <ellipse cx="66" cy="96" rx="4" ry="8" fill="#fff" opacity=".3" transform="rotate(-40 66 96)"/>
+    </g></g>${SPK(140, 34, 14)}${SPK(40, 50, 10, .7)}`,
+
+  corazon: `<circle class="ga-glow" cx="100" cy="100" r="80" fill="url(#ga-glow-pink)"/>
+    <g class="ga-beat" style="transform-origin:100px 105px">
+      <path d="M100 170 C 60 140, 26 112, 26 76 C 26 50, 46 32, 70 32 C 84 32, 95 40, 100 50 C 105 40, 116 32, 130 32 C 154 32, 174 50, 174 76 C 174 112, 140 140, 100 170 Z" fill="url(#ga-heart)" stroke="#8e0f3a" stroke-width="2"/>
+      <path d="M100 160 C 66 134, 38 110, 36 80" stroke="#ff8fb0" stroke-opacity=".5" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <path d="M164 82 C 162 108, 138 130, 112 152" stroke="#ffd0de" stroke-opacity=".45" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+      <ellipse cx="64" cy="62" rx="18" ry="10" fill="#fff" opacity=".6" transform="rotate(-32 64 62)"/>
+      <circle cx="50" cy="84" r="4.5" fill="#fff" opacity=".45"/>
+      <ellipse cx="132" cy="52" rx="8" ry="4" fill="#fff" opacity=".35" transform="rotate(20 132 52)"/>
+    </g>
+    <use href="#ga-mini-heart" x="150" y="26" width="22" height="20" class="ga-float"/><use href="#ga-mini-heart" x="22" y="118" width="16" height="14" class="ga-float" style="animation-delay:.8s"/>
+    ${SPK(32, 30, 14, .3)}${SPK(166, 120, 12, 1)}`,
+
+  beso: `<circle class="ga-glow" cx="100" cy="104" r="80" fill="url(#ga-glow-pink)"/>
+    <g class="ga-pucker" style="transform-origin:100px 104px">
+      <path d="M28 102 C 44 78, 68 64, 86 72 C 92 75, 96 79, 100 82 C 104 79, 108 75, 114 72 C 132 64, 156 78, 172 102 C 150 100, 126 102, 100 106 C 74 102, 50 100, 28 102 Z" fill="url(#ga-lip-top)" stroke="#7a0a2a" stroke-width="2" stroke-linejoin="round"/>
+      <path d="M28 102 C 50 104, 74 106, 100 108 C 126 106, 150 104, 172 102 C 158 132, 130 146, 100 146 C 70 146, 42 132, 28 102 Z" fill="url(#ga-lip-bot)" stroke="#7a0a2a" stroke-width="2" stroke-linejoin="round"/>
+      <path d="M28 102 C 58 106, 80 108, 100 108 C 120 108, 142 106, 172 102" stroke="#5a0820" stroke-width="3.2" fill="none" stroke-linecap="round"/>
+      <path d="M100 108 L 100 116" stroke="#9c0f3f" stroke-width="1.6" opacity=".6"/>
+      <ellipse cx="100" cy="126" rx="30" ry="7" fill="#fff" opacity=".45"/>
+      <ellipse cx="72" cy="86" rx="10" ry="4" fill="#fff" opacity=".45" transform="rotate(-18 72 86)"/>
+      <ellipse cx="128" cy="86" rx="10" ry="4" fill="#fff" opacity=".45" transform="rotate(18 128 86)"/>
+      <circle cx="132" cy="132" r="3" fill="#fff" opacity=".5"/>
+    </g>
+    <use href="#ga-mini-heart" x="146" y="34" width="24" height="22" class="ga-float"/><use href="#ga-mini-heart" x="30" y="40" width="16" height="14" class="ga-float" style="animation-delay:.6s"/>
+    ${SPK(170, 150, 12, .4)}`,
+
+  fuego: `<circle class="ga-glow" cx="100" cy="120" r="82" fill="url(#ga-glow-fire)"/>
+    <g class="ga-flicker" style="transform-origin:100px 176px">
+      <path d="M100 178 C 58 178, 38 148, 44 116 C 48 94, 62 82, 66 60 C 76 74, 78 88, 76 98 C 86 82, 92 58, 88 26 C 112 44, 136 76, 140 104 C 146 92, 146 80, 142 70 C 160 90, 164 118, 158 138 C 150 164, 128 178, 100 178 Z" fill="url(#ga-fire-o)"/>
+      <path d="M100 178 C 72 178, 60 158, 64 136 C 67 120, 78 112, 80 96 C 90 108, 92 118, 90 126 C 100 114, 106 98, 104 78 C 122 96, 136 120, 134 142 C 132 164, 120 178, 100 178 Z" fill="url(#ga-fire-m)"/>
+      <path d="M100 178 C 84 178, 78 166, 80 154 C 82 144, 90 138, 92 128 C 100 138, 104 144, 104 150 C 110 142, 112 134, 112 128 C 122 140, 124 154, 120 164 C 116 174, 110 178, 100 178 Z" fill="url(#ga-fire-i)"/>
+      <path d="M60 120 C 58 104, 66 94, 70 84" stroke="#ffe0a0" stroke-opacity=".55" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+    </g>
+    <circle class="ga-ember" cx="58" cy="70" r="3.5" fill="#ffd34d"/><circle class="ga-ember" cx="146" cy="58" r="3" fill="#ff9f43" style="animation-delay:.5s"/>
+    <circle class="ga-ember" cx="120" cy="30" r="2.5" fill="#fff3b0" style="animation-delay:1s"/>`,
+
+  cafe: `<circle class="ga-glow" cx="100" cy="110" r="78" fill="url(#ga-glow-pink)"/>
+    <g class="ga-steam" stroke="#fff" stroke-linecap="round" fill="none" stroke-width="4">
+      <path d="M82 76 C 74 64, 90 56, 82 42" opacity=".55"/><path d="M100 72 C 92 58, 110 50, 100 34" opacity=".7" style="animation-delay:.5s"/><path d="M118 76 C 110 64, 126 56, 118 42" opacity=".55" style="animation-delay:1s"/></g>
+    <ellipse cx="100" cy="164" rx="72" ry="15" fill="url(#ga-saucer)" stroke="#d9a8bd" stroke-width="2"/>
+    <ellipse cx="100" cy="160" rx="44" ry="7" fill="#e9cfdb"/>
+    <path d="M150 104 C 176 100, 180 132, 152 136" stroke="#d81b60" stroke-width="10" fill="none" stroke-linecap="round"/>
+    <path d="M150 104 C 172 102, 175 128, 153 132" stroke="#ff8fb0" stroke-width="3.5" fill="none" stroke-linecap="round" opacity=".7"/>
+    <path d="M46 92 L 154 92 C 154 132, 134 160, 100 160 C 66 160, 46 132, 46 92 Z" fill="url(#ga-cup)" stroke="#8e0f3a" stroke-width="2"/>
+    <path d="M58 104 C 60 128, 72 144, 86 150" stroke="#fff" stroke-opacity=".55" stroke-width="4" fill="none" stroke-linecap="round"/>
+    <use href="#ga-mini-heart" x="90" y="118" width="22" height="20" style="opacity:.95"/>
+    <ellipse cx="100" cy="92" rx="54" ry="13" fill="#ffd6e2" stroke="#8e0f3a" stroke-width="2"/>
+    <ellipse cx="100" cy="93" rx="46" ry="9" fill="url(#ga-coffee)"/>
+    <path d="M100 99 C 92 94, 87 91, 91 87.5 C 94 85, 98 87, 100 89.5 C 102 87, 106 85, 109 87.5 C 113 91, 108 94, 100 99 Z" fill="#f5deb3"/>`,
+
+  champana: `<circle class="ga-glow" cx="100" cy="100" r="82" fill="url(#ga-glow-gold)"/>
+    <g class="ga-bubbles" fill="#fff6c4">
+      <circle cx="84" cy="30" r="4"/><circle cx="104" cy="20" r="3" style="animation-delay:.4s"/><circle cx="120" cy="34" r="3.5" style="animation-delay:.8s"/><circle cx="94" cy="12" r="2.5" style="animation-delay:1.2s"/></g>
+    <g transform="rotate(18 100 110)">
+      <path d="M86 46 C 76 30, 92 22, 100 30 C 108 22, 124 30, 114 46 Z" fill="#fff" opacity=".95"/>
+      <circle cx="90" cy="34" r="6" fill="#fff"/><circle cx="110" cy="36" r="7" fill="#fff"/><circle cx="100" cy="28" r="6" fill="#fffbe6"/>
+      <path d="M88 44 L 112 44 L 112 70 C 112 82, 134 92, 134 112 L 134 172 C 134 180, 128 186, 120 186 L 80 186 C 72 186, 66 180, 66 172 L 66 112 C 66 92, 88 82, 88 70 Z" fill="url(#ga-bottle)" stroke="#06150d" stroke-width="2"/>
+      <path d="M86 42 L 114 42 L 114 76 C 114 82, 86 82, 86 76 Z" fill="url(#ga-gold)" stroke="#8f5208" stroke-width="1.5"/>
+      <path d="M90 50 L 110 50 M90 58 L 110 58" stroke="#fff6c2" stroke-opacity=".7" stroke-width="1.5"/>
+      <rect x="70" y="122" width="60" height="42" rx="7" fill="url(#ga-label)" stroke="#c2185b" stroke-width="1.5"/>
+      <rect x="76" y="128" width="48" height="2.5" rx="1" fill="#fff" opacity=".8"/>
+      <use href="#ga-mini-heart" x="91" y="137" width="18" height="16"/>
+      <path d="M76 104 C 72 120, 72 150, 74 170" stroke="#fff" stroke-opacity=".3" stroke-width="4" fill="none" stroke-linecap="round"/>
+    </g>${SPK(36, 46, 14)}${SPK(160, 70, 12, .6)}`,
+
+  osito: `<circle class="ga-glow" cx="100" cy="110" r="82" fill="url(#ga-glow-pink)"/>
+    <ellipse cx="100" cy="190" rx="54" ry="6" fill="url(#ga-shadow)"/>
+    <g class="ga-wobble" style="transform-origin:100px 186px">
+      <ellipse cx="72" cy="180" rx="19" ry="12" fill="url(#ga-bear)"/><ellipse cx="128" cy="180" rx="19" ry="12" fill="url(#ga-bear)"/>
+      <ellipse cx="72" cy="181" rx="10" ry="6.5" fill="url(#ga-bear-l)"/><ellipse cx="128" cy="181" rx="10" ry="6.5" fill="url(#ga-bear-l)"/>
+      <ellipse cx="100" cy="146" rx="46" ry="40" fill="url(#ga-bear)"/>
+      <ellipse cx="56" cy="138" rx="14" ry="23" fill="url(#ga-bear)" transform="rotate(28 56 138)"/><ellipse cx="144" cy="138" rx="14" ry="23" fill="url(#ga-bear)" transform="rotate(-28 144 138)"/>
+      <ellipse cx="100" cy="152" rx="27" ry="25" fill="url(#ga-bear-l)"/>
+      <path d="M100 166 C 90 158, 86 154, 88 149 C 90 145, 96 145, 100 150 C 104 145, 110 145, 112 149 C 114 154, 110 158, 100 166 Z" fill="#ff3d7f"/>
+      <circle cx="62" cy="50" r="20" fill="url(#ga-bear)"/><circle cx="138" cy="50" r="20" fill="url(#ga-bear)"/>
+      <circle cx="62" cy="52" r="11" fill="#f1b0c4"/><circle cx="138" cy="52" r="11" fill="#f1b0c4"/>
+      <circle cx="100" cy="80" r="44" fill="url(#ga-bear)"/>
+      <ellipse cx="100" cy="96" rx="21" ry="16" fill="url(#ga-bear-l)"/>
+      <ellipse cx="100" cy="89" rx="7.5" ry="5.5" fill="#3a1d0e"/><ellipse cx="98" cy="87.5" rx="2.4" ry="1.4" fill="#fff" opacity=".7"/>
+      <path d="M100 94 L 100 100 M100 100 C 96 105, 91 103, 91 99 M100 100 C 104 105, 109 103, 109 99" stroke="#3a1d0e" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+      <g class="ga-blink" style="transform-origin:100px 74px"><circle cx="83" cy="74" r="5.5" fill="#1e0f07"/><circle cx="117" cy="74" r="5.5" fill="#1e0f07"/>
+        <circle cx="84.8" cy="72" r="1.8" fill="#fff"/><circle cx="118.8" cy="72" r="1.8" fill="#fff"/></g>
+      <ellipse cx="72" cy="94" rx="7" ry="4" fill="#ff8fb0" opacity=".55"/><ellipse cx="128" cy="94" rx="7" ry="4" fill="#ff8fb0" opacity=".55"/>
+      <path d="M100 124 L 80 114 L 80 134 Z M100 124 L 120 114 L 120 134 Z" fill="#ff3d7f" stroke="#a3123f" stroke-width="1.5" stroke-linejoin="round"/>
+      <circle cx="100" cy="124" r="5" fill="#ff7aa2" stroke="#a3123f" stroke-width="1.5"/>
+      <ellipse cx="80" cy="56" rx="10" ry="6" fill="#fff" opacity=".18" transform="rotate(-30 80 56)"/>
+    </g>${SPK(160, 30, 13, .2)}`,
+
+  ramo: `<circle class="ga-glow" cx="100" cy="90" r="82" fill="url(#ga-glow-pink)"/>
+    <g class="ga-sway" style="transform-origin:100px 186px">
+      <path d="M38 88 L 162 88 L 140 124 L 60 124 Z" fill="url(#ga-wrap-b)" stroke="#e7a9c0" stroke-width="1.5"/>
+      <path d="M60 70 C 50 62, 42 70, 46 80 C 52 76, 58 74, 60 70 Z M140 70 C 150 62, 158 70, 154 80 C 148 76, 142 74, 140 70 Z M80 50 C 74 38, 62 40, 62 50 C 70 50, 76 52, 80 50 Z" fill="url(#ga-leaf)"/>
+      <g fill="#fff"><circle cx="54" cy="58" r="3"/><circle cx="148" cy="54" r="3"/><circle cx="66" cy="40" r="2.5"/><circle cx="136" cy="38" r="2.5"/><circle cx="100" cy="30" r="2.5"/></g>
+      <use href="#ga-minirose" x="44" y="58" width="44" height="44" fill="url(#ga-mini-pink)"/>
+      <use href="#ga-minirose" x="112" y="58" width="44" height="44" fill="url(#ga-mini-pink)"/>
+      <use href="#ga-minirose" x="76" y="36" width="48" height="48" fill="url(#ga-mini-red)"/>
+      <use href="#ga-minirose" x="60" y="72" width="42" height="42" fill="url(#ga-mini-red)"/>
+      <use href="#ga-minirose" x="98" y="72" width="42" height="42" fill="url(#ga-mini-white)"/>
+      <path d="M56 104 L 144 104 L 112 186 L 88 186 Z" fill="url(#ga-wrap)" stroke="#8e0f3a" stroke-width="2" stroke-linejoin="round"/>
+      <path d="M78 106 L 96 184 M122 106 L 104 184" stroke="#fff" stroke-opacity=".3" stroke-width="2"/>
+      <path d="M100 146 C 84 132, 70 140, 78 150 C 84 156, 94 152, 100 146 Z M100 146 C 116 132, 130 140, 122 150 C 116 156, 106 152, 100 146 Z" fill="url(#ga-gold)" stroke="#8f5208" stroke-width="1.5"/>
+      <path d="M98 148 L 88 172 L 95 170 M102 148 L 112 172 L 105 170" stroke="#f5a623" stroke-width="4" fill="none" stroke-linecap="round"/>
+      <circle cx="100" cy="147" r="6" fill="url(#ga-gold)" stroke="#8f5208" stroke-width="1.5"/>
+    </g>${SPK(30, 30, 13)}${SPK(166, 110, 11, .7)}`,
+
+  diamante: `<circle class="ga-glow" cx="100" cy="104" r="84" fill="url(#ga-glow-blue)"/>
+    <ellipse cx="100" cy="188" rx="46" ry="6" fill="url(#ga-shadow)"/>
+    <g class="ga-float-slow">
+      <g stroke="#ffffff" stroke-opacity=".55" stroke-width="1.4" stroke-linejoin="round">
+        <path d="M30 78 L66 44 L 74 78 Z" fill="#9fdcff"/><path d="M66 44 L 100 44 L 86 78 L 74 78 Z" fill="#e3f6ff"/>
+        <path d="M100 44 L 134 44 L 126 78 L 114 78 Z" fill="#bfe9ff"/><path d="M134 44 L 170 78 L 126 78 Z" fill="#5fb6f2"/>
+        <path d="M100 44 L 114 78 L 86 78 Z" fill="#ffffff"/>
+        <path d="M30 78 L 74 78 L 100 176 Z" fill="#4aa3e6"/><path d="M74 78 L 100 78 L 100 176 Z" fill="#8fd2ff"/>
+        <path d="M100 78 L 126 78 L 100 176 Z" fill="#2f7fd0"/><path d="M126 78 L 170 78 L 100 176 Z" fill="#1d5fae"/>
+        <path d="M74 78 L 86 78 L 100 176 Z" fill="#c9ecff" opacity=".7"/><path d="M114 78 L 126 78 L 100 176 Z" fill="#1a4f94" opacity=".6"/>
+      </g>
+      <path d="M30 78 L 170 78" stroke="#fff" stroke-width="2" stroke-opacity=".8"/>
+      <path d="M30 78 L66 44 L134 44 L170 78 L100 176 Z" fill="none" stroke="#0e3b73" stroke-width="2.2" stroke-linejoin="round"/>
+      <g clip-path="url(#ga-dia-clip)"><rect class="ga-sweep" x="20" y="30" width="34" height="170" fill="url(#ga-shine)"/></g>
+    </g>${SPK(150, 30, 18)}${SPK(40, 40, 12, .6)}${SPK(140, 128, 12, 1.1)}`,
+
+  corona: `<circle class="ga-glow" cx="100" cy="100" r="80" fill="url(#ga-glow-gold)"/>
+    <ellipse cx="100" cy="176" rx="62" ry="8" fill="url(#ga-shadow)" opacity=".7"/>
+    <g class="ga-float">
+      <path d="M48 118 Q 100 100 152 118 L 152 130 L 48 130 Z" fill="#7a4306"/>
+      <path d="M42 132 L36 72 L58 100 L70 50 L87 92 L100 34 L113 92 L130 50 L142 100 L164 72 L158 132 Z" fill="url(#ga-gold)" stroke="#8f5208" stroke-width="2" stroke-linejoin="round"/>
+      <path d="M42 132 L36 72 L58 100 L70 50 L87 92 L100 34 L113 92 L130 50 L142 100 L164 72 L158 132 Z" fill="url(#ga-gold-side)"/>
+      <path d="M70 58 L 84 96 M100 44 L 100 96 M130 58 L 116 96" stroke="#fff6c2" stroke-opacity=".55" stroke-width="2" stroke-linecap="round"/>
+      <rect x="34" y="122" width="132" height="34" rx="9" fill="url(#ga-band)" stroke="#8f5208" stroke-width="2"/>
+      <rect x="40" y="126" width="120" height="5" rx="2.5" fill="#fff6c2" opacity=".55"/>
+      <circle cx="36" cy="70" r="7.5" fill="url(#ga-pearl)"/><circle cx="70" cy="48" r="7.5" fill="url(#ga-pearl)"/><circle cx="100" cy="31" r="9" fill="url(#ga-pearl)"/>
+      <circle cx="130" cy="48" r="7.5" fill="url(#ga-pearl)"/><circle cx="164" cy="70" r="7.5" fill="url(#ga-pearl)"/>
+      <path d="M100 128 L 113 139 L 100 151 L 87 139 Z" fill="url(#ga-ruby)" stroke="#5a0820" stroke-width="1.5"/><path d="M100 128 L 106 139 L 100 151" fill="#fff" opacity=".22"/>
+      <circle cx="64" cy="139" r="7.5" fill="url(#ga-sapph)" stroke="#0b2e6b" stroke-width="1.5"/><circle cx="136" cy="139" r="7.5" fill="url(#ga-emer)" stroke="#0a4a2b" stroke-width="1.5"/>
+      <circle cx="46" cy="139" r="3.2" fill="url(#ga-pearl)"/><circle cx="82" cy="139" r="3.2" fill="url(#ga-pearl)"/><circle cx="118" cy="139" r="3.2" fill="url(#ga-pearl)"/><circle cx="154" cy="139" r="3.2" fill="url(#ga-pearl)"/>
+      <path d="M100 74 L 108 84 L 100 96 L 92 84 Z" fill="url(#ga-ruby)" stroke="#5a0820" stroke-width="1.2"/>
+      <ellipse cx="96" cy="134" rx="3" ry="2" fill="#fff" opacity=".85"/><ellipse cx="61" cy="136" rx="2.4" ry="1.6" fill="#fff" opacity=".85"/><ellipse cx="133" cy="136" rx="2.4" ry="1.6" fill="#fff" opacity=".85"/>
+      <g clip-path="url(#ga-crown-clip)"><rect class="ga-sweep" x="40" y="20" width="34" height="150" fill="url(#ga-shine)"/></g>
+    </g>${SPK(150, 34, 16)}${SPK(30, 40, 12, .5)}${SPK(112, 12, 10, 1)}`,
+
+  deportivo: `<g class="ga-speed" stroke="#fff" stroke-linecap="round" stroke-opacity=".6">
+      <line x1="0" y1="104" x2="22" y2="104" stroke-width="3"/><line x1="-4" y1="118" x2="14" y2="118" stroke-width="2.4" style="animation-delay:.2s"/><line x1="2" y1="130" x2="18" y2="130" stroke-width="2" style="animation-delay:.4s"/></g>
+    <ellipse cx="102" cy="152" rx="90" ry="8" fill="url(#ga-shadow)"/>
+    <path class="ga-beam" d="M192 116 L 262 104 L 262 136 Z" fill="url(#ga-beam)" opacity=".8"/>
+    <g class="ga-bounce">
+      <path d="M28 110 L 24 97 M40 107 L 37 97" stroke="#2a0d1a" stroke-width="3.2" stroke-linecap="round"/>
+      <path d="M10 92 C 22 90, 38 91, 48 94 L 47 99 C 36 97, 22 97, 10 98 Z" fill="url(#ga-paint)" stroke="#5a0820" stroke-width="1.6" stroke-linejoin="round"/>
+      <path d="M12 130 C 12 121, 16 115, 26 113 L 42 109 C 56 105, 66 97, 80 89 C 92 83, 110 81, 124 85 C 140 91, 156 101, 176 107 L 192 112 C 197 114, 199 120, 197 126 L 194 132 C 193 135, 190 138, 186 138 L 18 138 C 14 138, 12 135, 12 130 Z" fill="url(#ga-paint)" stroke="#5a0820" stroke-width="2" stroke-linejoin="round"/>
+      <path d="M74 103 C 86 92, 102 87, 120 88 C 134 90, 146 97, 156 104 Z" fill="url(#ga-glass)" stroke="#1b0f22" stroke-width="1.5"/>
+      <path d="M112 88 L 106 103" stroke="#2a0d1a" stroke-width="3"/>
+      <path d="M84 100 C 92 93, 100 90, 108 89 L 104 100 Z" fill="#fff" opacity=".2"/><path d="M118 90 C 128 91, 136 94, 142 98 L 122 98 Z" fill="#fff" opacity=".12"/>
+      <path d="M26 117 C 70 110, 140 110, 190 116" stroke="#fff" stroke-opacity=".6" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+      <path d="M60 104 C 74 94, 92 86, 112 84" stroke="#ffd0de" stroke-opacity=".7" stroke-width="1.6" fill="none"/>
+      <path d="M84 116 C 94 111, 108 111, 116 116 L 112 124 L 88 124 Z" fill="#2a0d1a"/>
+      <path d="M72 134 L 132 134" stroke="#2a0d1a" stroke-width="3" stroke-linecap="round"/>
+      <path d="M176 108 L 194 113 L 193 117 L 175 112 Z" fill="#fffbe0"/><ellipse cx="186" cy="113" rx="9" ry="4" fill="#fff6c4" opacity=".55"/>
+      <path d="M13 116 L 24 114 L 24 119 L 13 121 Z" fill="#ff2d55"/><ellipse cx="18" cy="117.5" rx="7" ry="4" fill="#ff2d55" opacity=".45"/>
+      <path d="M30 138 A 21 21 0 0 1 72 138 Z M132 138 A 21 21 0 0 1 174 138 Z" fill="#1a0a12"/>
+    </g>${WHEEL(51)}${WHEEL(153)}`,
+
+  yate: `<circle class="ga-glow" cx="100" cy="110" r="84" fill="url(#ga-glow-blue)"/>
+    <ellipse cx="100" cy="172" rx="86" ry="7" fill="url(#ga-shadow)"/>
+    <g class="ga-bob" style="transform-origin:100px 150px">
+      <path d="M118 52 L 118 88" stroke="#c9ccd6" stroke-width="3"/>
+      <path class="ga-flag" d="M118 52 L 138 57 L 118 63 Z" fill="#ff3d73"/>
+      <path d="M96 88 L 102 72 L 126 72 L 130 88" fill="none" stroke="#e6e8f0" stroke-width="4" stroke-linejoin="round"/>
+      <path d="M70 108 L 80 88 L 136 88 L 150 108 Z" fill="url(#ga-hull)" stroke="#9aa0b4" stroke-width="1.6" stroke-linejoin="round"/>
+      <path d="M84 92 L 132 92 L 140 102 L 82 102 Z" fill="url(#ga-yglass)"/>
+      <path d="M88 94 L 100 94 L 96 100 L 86 100 Z" fill="#fff" opacity=".25"/>
+      <path d="M40 130 L 50 108 L 160 108 L 180 130 Z" fill="url(#ga-hull)" stroke="#9aa0b4" stroke-width="1.6" stroke-linejoin="round"/>
+      <path d="M56 114 L 160 114 L 168 124 L 54 124 Z" fill="url(#ga-yglass)"/>
+      <path d="M62 116 L 84 116 L 80 122 L 60 122 Z M104 116 L 120 116 L 118 122 L 102 122 Z" fill="#fff" opacity=".2"/>
+      <path d="M8 130 L 194 130 C 190 144, 176 156, 158 158 L 40 158 C 24 156, 12 146, 8 130 Z" fill="url(#ga-hull)" stroke="#8a90a6" stroke-width="2" stroke-linejoin="round"/>
+      <path d="M14 140 L 190 140" stroke="#ff3d73" stroke-width="5"/>
+      <path d="M22 149 C 60 151, 150 151, 182 147" stroke="#1d2a55" stroke-width="5" stroke-linecap="round"/>
+      <g fill="#14204a"><circle cx="70" cy="134.5" r="2.6"/><circle cx="88" cy="134.5" r="2.6"/><circle cx="106" cy="134.5" r="2.6"/><circle cx="124" cy="134.5" r="2.6"/><circle cx="142" cy="134.5" r="2.6"/></g>
+      <path d="M14 132 C 60 128, 150 128, 190 131" stroke="#fff" stroke-opacity=".8" stroke-width="2" fill="none"/>
+    </g>${SPK(40, 50, 14)}${SPK(160, 30, 12, .6)}`,
+
+  castillo: `<circle class="ga-glow" cx="100" cy="104" r="86" fill="url(#ga-glow-pink)"/>
+    <ellipse cx="100" cy="182" rx="82" ry="7" fill="url(#ga-shadow)"/>
+    <path d="M118 6 L 118 22" stroke="#9aa0b4" stroke-width="2.4"/><path class="ga-flag" d="M118 6 L 136 11 L 118 17 Z" fill="#ffd34d"/>
+    <path d="M44 46 L 44 56" stroke="#9aa0b4" stroke-width="2"/><path class="ga-flag" d="M44 40 L 58 44 L 44 49 Z" fill="#ff3d73" style="animation-delay:.3s"/>
+    <path d="M156 46 L 156 56" stroke="#9aa0b4" stroke-width="2"/><path class="ga-flag" d="M156 40 L 170 44 L 156 49 Z" fill="#ff3d73" style="animation-delay:.6s"/>
+    <path d="M100 22 L 100 18" stroke="#9aa0b4" stroke-width="2"/>
+    <rect x="38" y="112" width="124" height="66" fill="url(#ga-wall)" stroke="#d58aa8" stroke-width="1.6"/>
+    <path d="M38 112 L 38 104 L 50 104 L 50 112 M62 112 L 62 104 L 74 104 L 74 112 M126 112 L 126 104 L 138 104 L 138 112 M150 112 L 150 104 L 162 104 L 162 112" fill="url(#ga-wall)" stroke="#d58aa8" stroke-width="1.6"/>
+    <rect x="28" y="86" width="32" height="92" fill="url(#ga-wall-s)" stroke="#d58aa8" stroke-width="1.6"/>
+    <rect x="140" y="86" width="32" height="92" fill="url(#ga-wall-s)" stroke="#d58aa8" stroke-width="1.6"/>
+    <path d="M22 88 L 44 50 L 66 88 Z" fill="url(#ga-roof)" stroke="#8e0f3a" stroke-width="1.6" stroke-linejoin="round"/>
+    <path d="M134 88 L 156 50 L 178 88 Z" fill="url(#ga-roof)" stroke="#8e0f3a" stroke-width="1.6" stroke-linejoin="round"/>
+    <rect x="76" y="64" width="48" height="114" fill="url(#ga-wall-s)" stroke="#d58aa8" stroke-width="1.6"/>
+    <path d="M68 66 L 100 18 L 132 66 Z" fill="url(#ga-roof)" stroke="#8e0f3a" stroke-width="1.6" stroke-linejoin="round"/>
+    <path d="M84 60 L 100 30" stroke="#ffd0de" stroke-opacity=".6" stroke-width="2"/>
+    <g class="ga-windows">
+      <path d="M92 96 L 92 86 C 92 80, 108 80, 108 86 L 108 96 Z" fill="url(#ga-win)" stroke="#b45309" stroke-width="1.2"/>
+      <path d="M38 118 L 38 110 C 38 105, 50 105, 50 110 L 50 118 Z" fill="url(#ga-win)" stroke="#b45309" stroke-width="1.2"/>
+      <path d="M150 118 L 150 110 C 150 105, 162 105, 162 110 L 162 118 Z" fill="url(#ga-win)" stroke="#b45309" stroke-width="1.2"/>
+      <circle cx="100" cy="118" r="6" fill="url(#ga-win)" stroke="#b45309" stroke-width="1.2"/>
+    </g>
+    <path d="M86 178 L 86 152 C 86 140, 114 140, 114 152 L 114 178 Z" fill="url(#ga-door)" stroke="#2a1150" stroke-width="1.6"/>
+    <path d="M100 142 L 100 178" stroke="#2a1150" stroke-width="1.4"/>
+    <path d="M46 140 L 52 140 M58 150 L 66 150 M134 140 L 142 140 M148 156 L 154 156" stroke="#d58aa8" stroke-width="1.4"/>
+    ${SPK(14, 30, 12)}${SPK(176, 24, 14, .5)}${SPK(70, 8, 10, 1)}`,
+  caja: `<circle class="ga-glow" cx="100" cy="110" r="84" fill="url(#ga-glow-pink)"/>
+    <ellipse cx="100" cy="184" rx="62" ry="7" fill="url(#ga-shadow)"/>
+    <g class="ga-float">
+      <rect x="44" y="98" width="112" height="80" rx="8" fill="url(#ga-wrap)" stroke="#8e0f3a" stroke-width="2"/>
+      <rect x="44" y="98" width="112" height="12" fill="#000" opacity=".15"/>
+      <rect x="34" y="72" width="132" height="32" rx="8" fill="url(#ga-wrap)" stroke="#8e0f3a" stroke-width="2"/>
+      <rect x="40" y="76" width="120" height="5" rx="2.5" fill="#fff" opacity=".35"/>
+      <rect x="90" y="72" width="20" height="106" fill="url(#ga-gold)" stroke="#8f5208" stroke-width="1.5"/>
+      <path d="M100 72 C 82 40, 52 46, 64 66 C 70 75, 88 74, 100 72 Z M100 72 C 118 40, 148 46, 136 66 C 130 75, 112 74, 100 72 Z" fill="url(#ga-gold)" stroke="#8f5208" stroke-width="1.8" stroke-linejoin="round"/>
+      <path d="M96 70 C 86 56, 72 54, 70 62 M104 70 C 114 56, 128 54, 130 62" stroke="#fff6c2" stroke-opacity=".7" stroke-width="2" fill="none" stroke-linecap="round"/>
+      <circle cx="100" cy="72" r="8" fill="url(#ga-gold)" stroke="#8f5208" stroke-width="1.8"/>
+      <path d="M56 112 L 56 164" stroke="#fff" stroke-opacity=".35" stroke-width="5" stroke-linecap="round"/>
+    </g>${SPK(160, 40, 16)}${SPK(30, 60, 12, .6)}`,
+  coins: `<circle class="ga-glow" cx="100" cy="100" r="86" fill="url(#ga-glow-gold)"/>
+    <ellipse cx="100" cy="184" rx="60" ry="7" fill="url(#ga-shadow)"/>
+    <g class="ga-float">
+      <g transform="translate(124 84) rotate(14)"><circle r="46" fill="url(#ga-gold)" stroke="#a8650a" stroke-width="3"/><circle r="34" fill="none" stroke="#fff6c2" stroke-opacity=".7" stroke-width="3"/>
+        <path d="M0 -20 L 6 -7 L 20 -6 L 9 4 L 12 18 L 0 11 L -12 18 L -9 4 L -20 -6 L -6 -7 Z" fill="#fff8dc"/><ellipse cx="-18" cy="-24" rx="12" ry="6" fill="#fff" opacity=".45" transform="rotate(-30 -18 -24)"/></g>
+      <g transform="translate(78 120) rotate(-10)"><circle r="46" fill="url(#ga-gold)" stroke="#a8650a" stroke-width="3"/><circle r="34" fill="none" stroke="#fff6c2" stroke-opacity=".7" stroke-width="3"/>
+        <path d="M0 -20 L 6 -7 L 20 -6 L 9 4 L 12 18 L 0 11 L -12 18 L -9 4 L -20 -6 L -6 -7 Z" fill="#fff8dc"/><ellipse cx="-18" cy="-24" rx="12" ry="6" fill="#fff" opacity=".45" transform="rotate(-30 -18 -24)"/></g>
+    </g>${SPK(160, 30, 16)}${SPK(30, 50, 12, .5)}${SPK(160, 150, 12, 1)}`,
+};
+
+// Partículas para las animaciones (dibujadas, no emojis)
+const FXS = {
+  spark: `<svg class="ga" viewBox="-10 -10 20 20"><use href="#ga-sparkle" x="-10" y="-10" width="20" height="20" fill="#fff"/></svg>`,
+  gold: `<svg class="ga" viewBox="-10 -10 20 20"><use href="#ga-sparkle" x="-10" y="-10" width="20" height="20" fill="#ffd34d"/></svg>`,
+  heart: `<svg class="ga" viewBox="0 0 20 18"><use href="#ga-mini-heart" width="20" height="18"/></svg>`,
+  petal: `<svg class="ga" viewBox="-10 -10 20 20"><ellipse rx="5.5" ry="9" fill="#ff8fb0"/><ellipse rx="2" ry="6" fill="#ffd0de" opacity=".75"/></svg>`,
+  moon: `<svg class="ga" viewBox="0 0 40 40"><path d="M26 4 A 16 16 0 1 0 36 30 A 13 13 0 1 1 26 4 Z" fill="#fff3b0"/></svg>`,
+  puff: `<svg class="ga" viewBox="0 0 40 30"><g fill="#e5e7ef" opacity=".85"><circle cx="12" cy="18" r="9"/><circle cx="24" cy="13" r="11"/><circle cx="32" cy="20" r="7"/></g></svg>`,
+};
+
+// Devuelve el dibujo del regalo (o el emoji si no hay dibujo).
+function giftArt(id, emoji = "🎁", cls = "") {
+  const art = GIFT_ART[id];
+  if (!art) return `<span class="ga-emoji ${cls}">${emoji}</span>`;
+  return `<svg class="ga ga-${id} ${cls}" viewBox="0 0 200 200" aria-hidden="true" focusable="false">${art}</svg>`;
+}
+
+// Los degradados de los dibujos se agregan una sola vez a la página.
+document.body.insertAdjacentHTML("beforeend", GIFT_DEFS);
+
 // ─── Animaciones de regalos por nivel (como TikTok: más caro = más espectacular) ───
 //  Nivel 1 (<20)     aviso que entra de lado con corazones
 //  Nivel 2 (20–98)   el regalo aparece al centro con brillo y chispas
@@ -2195,9 +2591,10 @@ function giftFx(g, opts = {}) {
     : opts.from ? tr("{name} te envió {gift}", { name: esc(opts.from), gift: name })
     : tr("Enviaste {gift}", { gift: name });
   const fx = document.createElement("div");
-  fx.className = `gfx t${tier} e-${esc(g.id || "x")}`;
+  fx.className = `gfx t${tier} e-${esc(g.id || "x")} ga-live`;
   fx.setAttribute("aria-hidden", "true");
-  const banner = `<div class="gfx-banner"><span class="gfx-b-emo">${g.emoji}</span>
+  const art = giftArt(g.id, g.emoji);
+  const banner = `<div class="gfx-banner"><span class="gfx-b-emo">${art}</span>
     <div class="gfx-b-txt"><b>${text}</b>${opts.label ? "" : `<small>${COIN}${num(g.coins)}</small>`}</div>
     ${combo > 1 ? `<span class="gfx-combo">x${combo}</span>` : ""}</div>`;
   const floaters = (n, set) => Array.from({ length: n }, (_, i) =>
@@ -2207,24 +2604,24 @@ function giftFx(g, opts = {}) {
     return `<i class="gfx-p" style="--dx:${Math.round(Math.cos(a) * d)}px;--dy:${Math.round(Math.sin(a) * d)}px;--r:${Math.round(Math.random() * 360)}deg;animation-delay:${(0.12 + Math.random() * 0.15).toFixed(2)}s">${set[i % set.length]}</i>`;
   }).join("");
   const extras = {
-    deportivo: `<div class="gfx-speed"></div><i class="gfx-dust">💨</i>`,
-    castillo: `<div class="gfx-stars">${floaters(14, ["✨", "⭐", "💫"])}</div><i class="gfx-moon">🌙</i>`,
-    ramo: `<div class="gfx-petals">${floaters(16, ["🌸", "🌹", "🌷", "💮"])}</div>`,
-    corona: `<div class="gfx-sparkle">${burst(12, ["✨", "⭐"])}</div>`,
+    deportivo: `<div class="gfx-speed"></div><i class="gfx-dust">${FXS.puff}</i>`,
+    castillo: `<div class="gfx-stars">${floaters(14, [FXS.spark, FXS.gold, FXS.spark])}</div><i class="gfx-moon">${FXS.moon}</i>`,
+    ramo: `<div class="gfx-petals">${floaters(16, [FXS.petal, FXS.heart, FXS.petal, FXS.spark])}</div>`,
+    corona: `<div class="gfx-sparkle">${burst(12, [FXS.spark, FXS.gold])}</div>`,
     diamante: `<i class="gfx-shine"></i>`,
   }[g.id] || "";
 
   if (tier === 1) {
-    fx.innerHTML = `${banner}<div class="gfx-hearts">${floaters(6, [g.emoji, "💖", "✨"])}</div>`;
+    fx.innerHTML = `${banner}<div class="gfx-hearts">${floaters(6, [art, FXS.heart, FXS.spark])}</div>`;
   } else if (tier === 2) {
-    fx.innerHTML = `<div class="gfx-glow"></div><div class="gfx-burst">${burst(12, ["✨", "💖", "⭐", g.emoji])}</div>
-      <div class="gfx-stage"><div class="gfx-emo">${g.emoji}</div></div>${banner}`;
+    fx.innerHTML = `<div class="gfx-glow"></div><div class="gfx-burst">${burst(12, [FXS.spark, FXS.heart, FXS.gold, art])}</div>
+      <div class="gfx-stage"><div class="gfx-emo">${art}</div></div>${banner}`;
   } else {
-    const title = tier === 4 ? `🏆 ${tr("REGALO LEGENDARIO")}` : `💎 ${tr("¡Regalo épico!")}`;
+    const title = tier === 4 ? `${FXS.gold}${tr("REGALO LEGENDARIO")}${FXS.gold}` : `${FXS.spark}${tr("¡Regalo épico!")}`;
     fx.innerHTML = `<div class="gfx-back"></div>${tier === 4 ? `<div class="gfx-flash"></div>` : ""}
       <div class="gfx-rays"></div>${tier === 4 ? `<div class="gfx-rays r2"></div>` : ""}
       <div class="gfx-ring"></div>${tier === 4 ? `<div class="gfx-ring r2"></div>` : ""}${extras}
-      <div class="gfx-stage"><div class="gfx-emo">${g.emoji}</div></div>
+      <div class="gfx-stage"><div class="gfx-emo">${art}</div></div>
       <div class="gfx-title"><span class="gfx-kicker">${title}</span><b>${text}</b>
         <small>${opts.label ? "" : `${COIN}${num(g.coins)}`}${combo > 1 ? ` · x${combo}` : ""}</small></div>`;
   }
@@ -2283,7 +2680,7 @@ async function gfOpen() {
       <button type="button" class="icon-btn" data-gfclose aria-label="${tr("Cerrar")}">${ic("close", "ic-sm")}</button></div>
     <div class="gf-grid" role="listbox" aria-label="${tr("Regalos")}">${shop.gifts.map((g) => `
       <button type="button" class="gf-item" role="option" aria-selected="false" data-gift="${esc(g.id)}">
-        <span class="gf-emo">${g.emoji}</span><span class="gf-name">${esc(giftName(g))}</span><span class="gf-price">${COIN}${num(g.coins)}</span></button>`).join("")}</div>
+        <span class="gf-emo">${giftArt(g.id, g.emoji)}</span><span class="gf-name">${esc(giftName(g))}</span><span class="gf-price">${COIN}${num(g.coins)}</span></button>`).join("")}</div>
     <div class="gf-foot">
       <a class="gf-bal" href="#/monedas" data-gfbuy>${COIN}<b id="gf-bal">${num(state.coins ?? 0)}</b><span>${tr("Recargar")} ›</span></a>
       <button type="button" class="gf-send" id="gf-send" disabled>${tr("Enviar")}</button>
@@ -2338,7 +2735,7 @@ function gfBind(back) {
     if (e.target.closest("[data-gfbuy]")) { e.preventDefault(); return gfGoBuy(); }
     const it = e.target.closest("[data-gift]");
     if (it) {
-      panel.querySelectorAll(".gf-item").forEach((x) => { x.classList.toggle("sel", x === it); x.setAttribute("aria-selected", x === it); });
+      panel.querySelectorAll(".gf-item").forEach((x) => { x.classList.toggle("sel", x === it); x.classList.toggle("ga-live", x === it); x.setAttribute("aria-selected", x === it); });
       cmState.gift = cmState.gifts.find((g) => g.id === it.dataset.gift);
       cmState.combo = 0;
       return gfUpdate();
@@ -2372,7 +2769,8 @@ function coinHistRow(h) {
   const plus = h.delta > 0;
   const label = h.kind === "purchase" ? tr("Compra de monedas") : h.kind === "gift" ? tr("Regalo: {gift}", { gift: esc(h.gift ?? "🎁") })
     : h.kind === "reversal" ? tr("Compra reembolsada") : tr("Ajuste");
-  const icon = h.kind === "purchase" ? COIN : h.kind === "gift" ? esc((h.gift ?? "🎁").split(" ")[0]) : "↩️";
+  const emo = (h.gift ?? "🎁").split(" ")[0];
+  const icon = h.kind === "purchase" ? COIN : h.kind === "gift" ? giftArt((coinShopCache?.gifts ?? []).find((x) => x.emoji === emo)?.id, esc(emo)) : "↩️";
   return `<div class="shop-hist"><div class="h-ic">${icon}</div>
     <div class="grow"><div class="small bold">${label}</div><div class="xs mute">${esc(new Date(h.created_at).toLocaleString(LOCALE, { dateStyle: "medium", timeStyle: "short" }))}</div></div>
     <div class="h-d ${plus ? "plus" : ""}">${plus ? "+" : "−"}${num(Math.abs(h.delta))} ${COIN}</div></div>`;
@@ -2394,9 +2792,9 @@ async function viewCoins(_p, alive) {
   app.innerHTML = `
   <div class="page shop">
     <section class="shop-hero">
-      <span class="shop-kicker">🎁 ${tr("Regalos para {name}", { name: esc(c.name) })}</span>
+      <span class="shop-kicker">${giftArt("caja", "🎁", "ga-inline")} ${tr("Regalos para {name}", { name: esc(c.name) })}</span>
       ${state.user ? `<div class="shop-bal-label">${tr("Tu saldo")}</div>
-      <div class="shop-bal">${COIN}<b id="shop-bal">${num(state.coins ?? 0)}</b></div>` : `<div style="font-size:3.6rem;line-height:1;margin-top:.9rem">🎁</div>`}
+      <div class="shop-bal">${COIN}<b id="shop-bal">${num(state.coins ?? 0)}</b></div>` : `<div class="ga-live" style="font-size:5.2rem;line-height:1;margin-top:.6rem;display:flex;justify-content:center">${giftArt("caja")}</div>`}
       <p class="shop-sub">${tr("Compra monedas y envíale regalos a {name} en los comentarios de sus publicaciones. ¡Ella ve quién se los manda! 💋", { name: esc(c.name) })}</p>
     </section>
     ${ret && state.user ? `<div class="alert alert-warn" style="margin-top:1rem">${tr("Elige un paquete y al terminar te regresamos para que envíes tu regalo.")}</div>` : ""}
@@ -2423,7 +2821,7 @@ async function viewCoins(_p, alive) {
     <div id="shop-done"></div>
 
     <h2 class="subp-h">${tr("Regalos que puedes enviar")}</h2>
-    <div class="shop-gifts">${shop.gifts.map((g) => `<div class="shop-gift"><span>${g.emoji}</span><small>${esc(giftName(g))}</small><b>${COIN}${num(g.coins)}</b></div>`).join("")}</div>
+    <div class="shop-gifts">${shop.gifts.map((g) => `<div class="shop-gift"><span>${giftArt(g.id, g.emoji)}</span><small>${esc(giftName(g))}</small><b>${COIN}${num(g.coins)}</b></div>`).join("")}</div>
 
     ${state.user ? `<h2 class="subp-h">${tr("Tus movimientos")}</h2>
       <div class="card pad" id="shop-hist">${hist.length ? hist.map(histRow).join("") : `<p class="small mute">${tr("Aún no tienes movimientos.")}</p>`}</div>` : ""}
@@ -2515,7 +2913,7 @@ function coinsPurchased(coins, balance) {
   const done = $("#shop-done");
   if (done) done.innerHTML = `<div class="shop-done">${ic("check")}<div class="grow"><b>${tr("¡Listo! Se acreditaron {n} monedas.", { n: num(coins || state.coins - before) })}</b>
       <small class="small">${tr("Ya puedes enviar regalos.")}</small></div>
-      <button class="btn btn-accent btn-sm" id="go-gift">🎁 ${tr("Enviar regalo")}</button></div>`;
+      <button class="btn btn-accent btn-sm" id="go-gift">${giftArt("caja", "🎁", "ga-inline")} ${tr("Enviar regalo")}</button></div>`;
   $("#go-gift")?.addEventListener("click", () => goSendGift(ret));
   $("#shop-checkout")?.classList.add("hidden");
   $$(".shop-pack").forEach((x) => x.classList.remove("sel"));
@@ -2563,7 +2961,7 @@ async function viewCoinPayment(params, alive) {
   try { ret = sessionStorage.getItem("gift_return"); sessionStorage.removeItem("coins_before"); } catch { /* sin almacenamiento */ }
   $("#pstatus").outerHTML = ok
     ? `<div class="alert alert-ok">${tr("¡Listo! Ahora tienes {n} monedas.", { n: num(state.coins) })}</div>
-       <button class="btn btn-accent btn-block" style="margin-top:1rem" id="go-gift">🎁 ${tr("Enviar un regalo")}</button>`
+       <button class="btn btn-accent btn-block" style="margin-top:1rem" id="go-gift">${giftArt("caja", "🎁", "ga-inline")} ${tr("Enviar un regalo")}</button>`
     : `<div class="alert alert-warn">${tr("Tu pago aún se está procesando. Tus monedas aparecerán automáticamente en cuanto Mercado Pago lo apruebe.")}</div>
        <a class="btn btn-line btn-block" style="margin-top:1rem" href="#/monedas">${tr("Ir a la tienda")}</a>`;
   if (ok) giftFx({ id: "coins", emoji: "🪙", coins: 999, name: "", name_en: "" }, { label: tr("+{n} monedas", { n: num(state.coins - before) }) });
@@ -2572,6 +2970,7 @@ async function viewCoinPayment(params, alive) {
 
 // ─── Admin: ventas de monedas y regalos ───
 async function adminGifts(alive) {
+  await getCoinShop().catch(() => null);
   const d = await rpc("admin_coin_stats");
   if (!alive()) return;
   const kpi = (v, l, s = "") => `<div class="card kpi"><b>${v}</b><span>${l}</span>${s ? `<small>${s}</small>` : ""}</div>`;
@@ -2588,7 +2987,7 @@ async function adminGifts(alive) {
           <a href="#" class="grow small bold" style="color:var(--accent)" data-user="${esc(f.user_id)}">${esc(f.username)}</a>
           <span class="xs mute">${num(f.gifts)} regalos</span>${coinAmount(f.coins)}</div>`).join("") : `<p class="small mute">Aún no hay regalos.</p>`}</div>
       <div class="card pad"><h2 class="section-h" style="margin-bottom:.6rem">🎁 Regalos más enviados</h2>
-        ${d.top_gifts.length ? d.top_gifts.map((g) => `<div class="list-row"><span style="font-size:1.5rem">${g.emoji}</span>
+        ${d.top_gifts.length ? d.top_gifts.map((g) => `<div class="list-row"><span style="font-size:1.9rem">${giftArt((coinShopCache?.gifts ?? []).find((x) => x.emoji === g.emoji)?.id, g.emoji)}</span>
           <span class="grow small bold">${esc(g.name)}</span><span class="xs mute">×${num(g.n)}</span>${coinAmount(g.coins)}</div>`).join("") : `<p class="small mute">Aún no hay regalos.</p>`}</div>
     </div>
     <div class="card pad" style="margin-top:1rem"><h2 class="section-h" style="margin-bottom:.6rem">Compras de monedas recientes</h2>
@@ -2809,7 +3208,7 @@ async function viewChat(params, alive) {
           <textarea id="chat-input" rows="1" maxlength="${CHAT_MAX + 50}" placeholder="${tr("Envía un mensaje…")}" aria-label="${tr("Escribe un mensaje")}" enterkeyhint="send"></textarea>
           <button class="cm-send" id="chat-send" type="submit" disabled aria-label="${tr("Enviar")}">${ic("send")}</button>
         </div>
-        ${state.isAdmin ? "" : `<button type="button" class="cm-gift-btn" id="chat-gift" aria-label="${tr("Enviar un regalo")}" title="${tr("Enviar un regalo")}">🎁</button>`}
+        ${state.isAdmin ? "" : `<button type="button" class="cm-gift-btn" id="chat-gift" aria-label="${tr("Enviar un regalo")}" title="${tr("Enviar un regalo")}">${giftArt("caja")}</button>`}
       </form>`;
 
   app.innerHTML = `
@@ -2927,7 +3326,7 @@ function chatDraw(stick = true) {
     if (day !== lastDay) { html += `<div class="chat-day">${chatDay(m.created_at)}</div>`; lastDay = day; }
     if (m.gift_id) {
       const mine = isMine(m), name = esc(LANG === "en" ? m.gift_name_en || m.gift_name : m.gift_name || "");
-      html += `<div class="msg-gift ${m.gift_coins >= 99 ? "big" : ""}"><span class="g-emo">${m.gift_emoji || "🎁"}</span>
+      html += `<div class="msg-gift ${m.gift_coins >= 99 ? "big" : ""}"><span class="g-emo ga-live">${giftArt(m.gift_id, m.gift_emoji || "🎁")}</span>
         <b>${mine ? tr("Enviaste {gift}", { gift: name }) : state.isAdmin ? tr("{name} te envió {gift}", { name: esc(s.other), gift: name }) : name}</b>
         <small>${COIN}${num(m.gift_coins)}</small><time>${chatTime(m.created_at)}</time></div>`;
       return;
@@ -3033,7 +3432,7 @@ async function chatGiftOpen() {
       <button type="button" class="icon-btn" data-gfclose aria-label="${tr("Cerrar")}">${ic("close", "ic-sm")}</button></div>
     <div class="gf-grid" role="listbox" aria-label="${tr("Regalos")}">${shop.gifts.map((g) => `
       <button type="button" class="gf-item" role="option" aria-selected="false" data-gift="${esc(g.id)}">
-        <span class="gf-emo">${g.emoji}</span><span class="gf-name">${esc(giftName(g))}</span><span class="gf-price">${COIN}${num(g.coins)}</span></button>`).join("")}</div>
+        <span class="gf-emo">${giftArt(g.id, g.emoji)}</span><span class="gf-name">${esc(giftName(g))}</span><span class="gf-price">${COIN}${num(g.coins)}</span></button>`).join("")}</div>
     <div class="gf-foot">
       <a class="gf-bal" href="#/monedas" data-gfbuy>${COIN}<b id="gf-bal">${num(state.coins ?? 0)}</b><span>${tr("Recargar")} ›</span></a>
       <button type="button" class="gf-send" id="gf-send" disabled>${tr("Enviar")}</button>
@@ -3056,7 +3455,7 @@ async function chatGiftOpen() {
     if (e.target.closest("[data-gfbuy]")) { e.preventDefault(); return buy(); }
     const it = e.target.closest("[data-gift]");
     if (it) {
-      panel.querySelectorAll(".gf-item").forEach((x) => { x.classList.toggle("sel", x === it); x.setAttribute("aria-selected", x === it); });
+      panel.querySelectorAll(".gf-item").forEach((x) => { x.classList.toggle("sel", x === it); x.classList.toggle("ga-live", x === it); x.setAttribute("aria-selected", x === it); });
       s.gift = shop.gifts.find((g) => g.id === it.dataset.gift); s.combo = 0;
       return upd();
     }
@@ -3127,7 +3526,7 @@ let cmState = null; // panel abierto: { postId, el, cursor, done, loading, reply
 function cmItemHtml(c, isReply = false) {
   const name = c.is_creator ? creator().name : c.author;
   const canDelete = (c.is_mine && !c.gift_id) || state.isAdmin;
-  const giftHtml = c.gift_id ? `<div class="cm-gift-card"><span class="cm-gift-emo">${esc(c.gift_emoji)}</span>
+  const giftHtml = c.gift_id ? `<div class="cm-gift-card"><span class="cm-gift-emo ${c.gift_coins >= BIG_GIFT ? "ga-live" : ""}">${giftArt(c.gift_id, esc(c.gift_emoji || "🎁"))}</span>
       <div><b>${tr("Envió {gift}", { gift: esc(LANG === "en" ? c.gift_name_en || c.gift_name : c.gift_name) })}</b><small>${COIN}${num(c.gift_coins)}</small></div></div>` : "";
   return `
   <div class="cm-item${c.gift_id ? " cm-is-gift" : ""}${c.gift_coins >= BIG_GIFT ? " cm-big" : ""}" data-cid="${esc(c.id)}" data-at="${esc(c.created_at)}" data-author="${esc(name)}" ${isReply ? `data-parent="${esc(c.parent_id)}"` : ""}>
@@ -3318,14 +3717,14 @@ function openComments(postId, total = 0, opts = {}) {
         <div class="cm-replying hidden" id="cm-replying"><span>${tr("Respondiendo a")} <b></b></span>
           <button type="button" data-cnoreply aria-label="${tr("Cancelar respuesta")}">${ic("close", "ic-xs")}</button></div>
         <form class="cm-form" id="cm-form">
-          ${state.isAdmin ? avatarImg("cm-av") : `<button type="button" class="cm-gift-btn" data-cgift aria-label="${tr("Enviar un regalo")}" title="${tr("Enviar un regalo")}">🎁</button>`}
+          ${state.isAdmin ? avatarImg("cm-av") : `<button type="button" class="cm-gift-btn" data-cgift aria-label="${tr("Enviar un regalo")}" title="${tr("Enviar un regalo")}">${giftArt("caja")}</button>`}
           <div class="cm-field">
             <textarea id="cm-input" rows="1" maxlength="600" placeholder="${tr("Agrega un comentario…")}" aria-label="${tr("Escribe un comentario")}" enterkeyhint="send"></textarea>
             <button class="cm-send" id="cm-send" type="submit" disabled aria-label="${tr("Publicar comentario")}">${ic("send")}</button>
           </div>
         </form>
         <div class="cm-count" id="cm-count" aria-live="polite"></div>`
-      : `<div class="cm-guest"><button type="button" class="cm-gift-btn" data-cjoin aria-label="${tr("Enviar un regalo")}">🎁</button><p class="grow">${tr("Crea una cuenta gratis para comentar")}</p>
+      : `<div class="cm-guest"><button type="button" class="cm-gift-btn" data-cjoin aria-label="${tr("Enviar un regalo")}">${giftArt("caja")}</button><p class="grow">${tr("Crea una cuenta gratis para comentar")}</p>
           <button class="btn btn-accent btn-sm" data-cjoin>${tr("Crear cuenta")}</button></div>`}
     </footer>
     <div class="gf" id="gf" role="dialog" aria-label="${tr("Enviar un regalo")}"></div>
@@ -3959,7 +4358,7 @@ async function viewAccount(_p, alive) {
         <div class="card pad">
           <div class="row between"><h2 class="section-h">${tr("Mis monedas")}</h2><span class="coin-chip">${COIN}${num(state.coins ?? 0)}</span></div>
           <p class="small mute" style="margin-top:.6rem">${tr("Úsalas para enviarle regalos a {name} en los comentarios.", { name: esc(creator().name) })}</p>
-          <a class="btn btn-accent" style="margin-top:1rem" href="#/monedas">🎁 ${tr("Comprar monedas")}</a>
+          <a class="btn btn-accent" style="margin-top:1rem" href="#/monedas">${giftArt("caja", "🎁", "ga-inline")} ${tr("Comprar monedas")}</a>
         </div>
         <div class="card pad">
           <h2 class="section-h" style="margin-bottom:.6rem">${tr("Historial de pagos")}</h2>
