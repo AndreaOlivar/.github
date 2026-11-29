@@ -547,8 +547,6 @@
     -webkit-mask: linear-gradient(90deg, transparent, #000 30%, #000 70%, transparent); mask: linear-gradient(90deg, transparent, #000 30%, #000 70%, transparent);
     animation: gfx-speed 5.6s linear forwards; transform-origin: center; }
   .gfx-dust { position: absolute; left: 50%; top: calc(42% + 40px); z-index: 4; font-style: normal; font-size: 3rem; opacity: 0; animation: gfx-dust 5.6s ease forwards; }
-  .gfx-waves { position: absolute; left: -5%; right: -5%; top: calc(42% + 60px); z-index: 6; text-align: center; font-size: 2.6rem; letter-spacing: -.25em; white-space: nowrap;
-    animation: gfx-waves 5.6s ease forwards; opacity: 0; }
   .gfx-moon { position: absolute; right: 14%; top: 12%; z-index: 3; font-style: normal; font-size: 3.4rem; opacity: 0; animation: gfx-fadein 5.6s ease forwards; filter: drop-shadow(0 0 20px rgb(255 240 180 / .8)); }
   .gfx-stars .gfx-float, .gfx-petals .gfx-float { animation-duration: 3.6s; }
   .gfx-petals .gfx-float { bottom: auto; top: -40px; animation-name: gfx-fall; }
@@ -596,7 +594,6 @@
   @keyframes gfx-speed { 0%, 4% { opacity: 0; transform: translateX(0); } 8%, 20% { opacity: 1; } 26% { opacity: .25; } 70% { opacity: .25; transform: translateX(40px); } 76%, 84% { opacity: 1; } 100% { opacity: 0; transform: translateX(200px); } }
   @keyframes gfx-dust { 0%, 15% { opacity: 0; transform: translate(-40px, 0) scale(-.5, .5); } 22% { opacity: 1; transform: translate(-130px, -10px) scale(-1.2, 1.2); } 32% { opacity: 0; transform: translate(-180px, -30px) scale(-1.6, 1.6); }
     72% { opacity: 0; transform: translate(-40px, 0) scale(-.5, .5); } 78% { opacity: 1; transform: translate(-150px, -10px) scale(-1.4, 1.4); } 90%, 100% { opacity: 0; transform: translate(-260px, -40px) scale(-2, 2); } }
-  @keyframes gfx-waves { 0% { opacity: 0; transform: translateY(30px); } 15%, 85% { opacity: 1; transform: translateY(0); } 50% { transform: translateX(-20px); } 100% { opacity: 0; transform: translateY(30px); } }
   @media (prefers-reduced-motion: reduce) { .gfx-float, .gfx-p { display: none; } .gfx-banner { animation: none; } }
 
   /* ═══ Mensajes (como TikTok) ═══ */
@@ -2211,7 +2208,6 @@ function giftFx(g, opts = {}) {
   }).join("");
   const extras = {
     deportivo: `<div class="gfx-speed"></div><i class="gfx-dust">💨</i>`,
-    yate: `<div class="gfx-waves">${"🌊".repeat(9)}</div>`,
     castillo: `<div class="gfx-stars">${floaters(14, ["✨", "⭐", "💫"])}</div><i class="gfx-moon">🌙</i>`,
     ramo: `<div class="gfx-petals">${floaters(16, ["🌸", "🌹", "🌷", "💮"])}</div>`,
     corona: `<div class="gfx-sparkle">${burst(12, ["✨", "⭐"])}</div>`,
