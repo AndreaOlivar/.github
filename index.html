@@ -1422,13 +1422,14 @@ const EN = {
   "Suscriptor": "Subscriber",
   "Suscrito": "Subscribed",
   "Suscríbete y desbloquea todo el contenido durante {n} días.": "Subscribe and unlock all content for {n} days.",
-  "Sí (solo en México). Mercado Pago te da una referencia para pagar en OXXO. Tu acceso se activa en cuanto el pago se acredita (puede tardar desde unos minutos hasta 48 horas).": "Yes (Mexico only). Mercado Pago gives you a reference to pay at OXXO. Your access activates as soon as the payment clears (it can take from a few minutes up to 48 hours).",
-  "Sí. Con PayPal pagas {usd} desde cualquier país, con tu cuenta PayPal o con tarjeta de crédito o débito.": "Yes. With PayPal you pay {usd} from any country, using your PayPal account or a credit or debit card.",
   "Sí. El pago se hace directamente en Mercado Pago o PayPal; nosotros nunca vemos ni guardamos los datos de tu tarjeta.": "Yes. The payment happens directly on PayPal or Mercado Pago; we never see or store your card details.",
   "Tarjeta de crédito": "Credit card",
   "Tarjeta de crédito, débito, OXXO o PayPal.": "Credit card, debit card, OXXO or PayPal.",
   "Tarjeta de débito": "Debit card",
-  "Tarjeta, débito u OXXO · Recomendado en México": "Cards, debit or OXXO · Recommended in Mexico",
+  "Tarjeta, débito u OXXO · Pago en pesos": "Cards, debit or OXXO · Pay in pesos",
+  "¿Qué formas de pago aceptan?": "Which payment methods do you accept?",
+  "Tarjeta de crédito o débito, efectivo en OXXO (con Mercado Pago) o tu cuenta de PayPal. Si pagas en efectivo, tu acceso se activa en cuanto se acredita el pago (de unos minutos hasta 48 horas).": "Credit or debit card, cash at OXXO (through Mercado Pago) or your PayPal account. If you pay in cash, your access is activated as soon as the payment clears (from a few minutes up to 48 hours).",
+  "Tarjeta de crédito o débito, o tu cuenta de PayPal. Aceptamos tarjetas de cualquier país y tu acceso se activa al instante.": "Credit or debit card, or your PayPal account. We accept cards from any country and your access is activated instantly.",
   "Te quedan {n} días · hasta el {date}": "{n} days left · until {date}",
   "Todas las fotos y videos, completos y sin difuminar.": "Every photo and video, complete and unblurred.",
   "Todo el contenido se desbloquea en cuanto se aprueba tu pago.": "All content unlocks as soon as your payment is approved.",
@@ -1470,8 +1471,6 @@ const EN = {
   "¡Pago confirmado! Ya tienes acceso 🎉": "Payment confirmed! You now have access 🎉",
   "¿Eres nuevo?": "New here?",
   "¿Es seguro pagar aquí?": "Is it safe to pay here?",
-  "¿Puedo pagar desde fuera de México?": "Can I pay from outside Mexico?",
-  "¿Puedo pagar en efectivo en OXXO?": "Can I pay in cash at OXXO?",
   "¿Qué aparece en mi estado de cuenta?": "What shows up on my bank statement?",
   "¿Qué pasa cuando terminan los {n} días?": "What happens when the {n} days are over?",
   "¿Se renueva sola cada mes?": "Does it renew automatically every month?",
@@ -2859,7 +2858,7 @@ function drawCoinPay(pack) {
   showError(errEl, "");
   const mx = REGION === "MX";
   const mp = `<div class="pay-opt"><button class="subp-cta" id="sc-mp">${ic("lock", "ic-sm")} Mercado Pago · ${mxn(Number(pack.price_mxn))}</button>
-    <p class="pay-opt-note">${tr("Tarjeta, débito u OXXO · Recomendado en México")}</p></div>`;
+    <p class="pay-opt-note">${tr("Tarjeta, débito u OXXO · Pago en pesos")}</p></div>`;
   const pp = `<div class="pay-opt"><div id="sc-paypal" class="paypal-box" data-pack="${esc(pack.id)}"><div class="loading" style="min-height:60px"><div class="spinner"></div></div></div>
     <p class="pay-opt-note">${usd(Number(pack.price_usd))} · ${tr("PayPal o tarjeta · Para pagar desde cualquier país")}</p></div>`;
   box.innerHTML = mx ? mp + pp : pp;
@@ -4112,7 +4111,7 @@ async function viewSubscription(_p, alive) {
   const mpOption = `
     <div class="pay-opt">
       <button class="subp-cta" data-checkout>${ic(state.active ? "refresh" : "lock", "ic-sm")} Mercado Pago · ${mxn(CONFIG.priceMxn)}</button>
-      <p class="pay-opt-note">${tr("Tarjeta, débito u OXXO · Recomendado en México")}</p>
+      <p class="pay-opt-note">${tr("Tarjeta, débito u OXXO · Pago en pesos")}</p>
     </div>`;
   const ppOption = `
     <div class="pay-opt">
@@ -4185,8 +4184,9 @@ async function viewSubscription(_p, alive) {
         <h2 class="subp-h">${tr("Preguntas frecuentes")}</h2>
         <div class="subp-faq">
           <details><summary>${tr("¿Se renueva sola cada mes?")}</summary><p>${tr("No. Pagas una vez y tienes {n} días de acceso. Nunca te cobramos de nuevo sin que tú lo decidas. Si renuevas antes de que termine, los días se suman.", { n: CONFIG.periodDays })}</p></details>
-          <details><summary>${tr("¿Puedo pagar desde fuera de México?")}</summary><p>${tr("Sí. Con PayPal pagas {usd} desde cualquier país, con tu cuenta PayPal o con tarjeta de crédito o débito.", { usd: usd(CONFIG.priceUsd) })}</p></details>
-          <details><summary>${tr("¿Puedo pagar en efectivo en OXXO?")}</summary><p>${tr("Sí (solo en México). Mercado Pago te da una referencia para pagar en OXXO. Tu acceso se activa en cuanto el pago se acredita (puede tardar desde unos minutos hasta 48 horas).")}</p></details>
+          <details><summary>${tr("¿Qué formas de pago aceptan?")}</summary><p>${mx
+            ? tr("Tarjeta de crédito o débito, efectivo en OXXO (con Mercado Pago) o tu cuenta de PayPal. Si pagas en efectivo, tu acceso se activa en cuanto se acredita el pago (de unos minutos hasta 48 horas).")
+            : tr("Tarjeta de crédito o débito, o tu cuenta de PayPal. Aceptamos tarjetas de cualquier país y tu acceso se activa al instante.")}</p></details>
           <details><summary>${tr("¿Qué aparece en mi estado de cuenta?")}</summary><p>${tr("Un cargo de Mercado Pago o de PayPal. Tu suscripción es privada y discreta.")}</p></details>
           <details><summary>${tr("¿Qué pasa cuando terminan los {n} días?", { n: CONFIG.periodDays })}</summary><p>${tr("El contenido se vuelve a bloquear y puedes renovar cuando quieras desde esta sección o desde \"Mi cuenta\".")}</p></details>
           <details><summary>${tr("¿Es seguro pagar aquí?")}</summary><p>${tr("Sí. El pago se hace directamente en Mercado Pago o PayPal; nosotros nunca vemos ni guardamos los datos de tu tarjeta.")}</p></details>
@@ -4926,7 +4926,7 @@ function adminPublish() {
       <form id="fp" class="stack">
         <div class="row" style="gap:.75rem;align-items:flex-start">${avatarImg("avatar-sm")}
           <textarea class="input grow" id="caption" maxlength="2000" placeholder="Escribe algo para tus suscriptores… (opcional)"></textarea></div>
-        <div><label class="label" for="caption-en">🌐 En inglés <span class="mute" style="font-weight:500">(se traduce solo · lo ven los visitantes de fuera de México)</span></label>
+        <div><label class="label" for="caption-en">🌐 En inglés <span class="mute" style="font-weight:500">(se traduce solo · lo ven los visitantes que no hablan español)</span></label>
           <textarea class="input" id="caption-en" maxlength="2000" placeholder="Se llena automáticamente al escribir la descripción" style="min-height:60px"></textarea>
           <p class="hint" id="caption-st"></p></div>
         <label class="drop" id="drop"><input type="file" id="files" accept="image/jpeg,image/png,image/webp,video/mp4,video/webm" multiple class="sr">
@@ -5027,7 +5027,7 @@ function adminProfile() {
         <p class="hint" style="margin-top:0">Portada recomendada: 1500 × 500 px. Foto de perfil: cuadrada. Se ven públicamente sin suscripción.</p>
         <div><label class="label" for="dn">Nombre visible</label><input class="input" id="dn" maxlength="60" value="${esc(state.settings?.display_name || CONFIG.name)}"></div>
         <div><label class="label" for="bio-in">Biografía</label><textarea class="input" id="bio-in" maxlength="1000">${esc(state.settings?.bio || CONFIG.bio)}</textarea></div>
-        <div><label class="label" for="bio-en">🌐 Biografía en inglés <span class="mute" style="font-weight:500">(se traduce sola al cambiar la de arriba · la ven los visitantes de fuera de México)</span></label>
+        <div><label class="label" for="bio-en">🌐 Biografía en inglés <span class="mute" style="font-weight:500">(se traduce sola al cambiar la de arriba · la ven los visitantes que no hablan español)</span></label>
           <textarea class="input" id="bio-en" maxlength="1000" placeholder="Se llena automáticamente al escribir la biografía">${esc(state.settings?.bio_en || "")}</textarea>
           <p class="hint" id="bio-st"></p></div>
         <div id="fb-err"></div>
