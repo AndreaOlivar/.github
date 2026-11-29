@@ -472,7 +472,7 @@
   .shop-gifts { display: grid; grid-template-columns: repeat(4, 1fr); gap: .5rem; }
   @media (min-width: 620px) { .shop-gifts { grid-template-columns: repeat(6, 1fr); } }
   .shop-gift { display: flex; flex-direction: column; align-items: center; gap: .1rem; padding: .7rem .3rem; border-radius: 14px; background: var(--bg-2); border: 1px solid var(--line); text-align: center; min-width: 0; }
-  .shop-gift span { font-size: 1.9rem; line-height: 1.15; }
+  .shop-gift span { font-size: 2.5rem; line-height: 1.15; }
   .shop-gift small { font-size: .7rem; font-weight: 700; color: var(--text-2); max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .shop-gift b { display: inline-flex; align-items: center; gap: .2rem; font-size: .72rem; color: #d98a0b; }
   .shop-hist { display: flex; align-items: center; gap: .75rem; padding: .65rem 0; border-bottom: 1px solid var(--line); }
@@ -542,6 +542,9 @@
   .ga .ga-beam, .ga .ga-speed { display: none; }
   .ga-live .ga .ga-beam, .ga-live .ga .ga-speed, svg.ga.ga-live .ga-beam, svg.ga.ga-live .ga-speed { display: inline; }
   .gf-emo { font-size: 2.35rem !important; }
+  svg.ga.ga-inline { display: inline-block; vertical-align: -.2em; width: 1.25em; height: 1.25em; }
+  .cm-gift-btn svg.ga { width: 2rem; height: 2rem; margin-top: -2px; }
+  .cm-gift-btn .ga-glow, .cm-gift-btn .ga-tw, svg.ga-inline .ga-glow, svg.ga-inline .ga-tw, .cm-gift-btn ellipse[fill='url(#ga-shadow)'], svg.ga-inline ellipse[fill='url(#ga-shadow)'] { display: none; }
 
   /* ═══ Animaciones de regalos por nivel ═══ */
   .gfx { position: fixed; inset: 0; z-index: 130; pointer-events: none; overflow: hidden; transition: opacity .35s; }
@@ -591,6 +594,7 @@
   .gfx.t4 .gfx-kicker { background: linear-gradient(135deg, #fff1b8, #ffd34d 35%, #f5a623 70%, #b45309); color: #3b2500; box-shadow: 0 6px 26px rgb(245 166 35 / .6); font-size: .8rem; }
   .gfx-kicker::after { content: ""; position: absolute; inset: 0; background: linear-gradient(105deg, transparent 35%, rgb(255 255 255 / .75) 50%, transparent 65%);
     transform: translateX(-120%); animation: gfx-sweep 1.4s ease .9s 2; }
+  .gfx-kicker svg.ga { display: inline-block; vertical-align: -.15em; margin: 0 .3rem; }
   .gfx-title b { display: block; margin-top: .55rem; font-size: 1.35rem; font-weight: 900; letter-spacing: -.01em; text-shadow: 0 3px 18px rgb(0 0 0 / .6); }
   .gfx.t4 .gfx-title b { font-size: 1.55rem; background: linear-gradient(180deg, #fff, #ffe58a); -webkit-background-clip: text; background-clip: text; color: transparent; filter: drop-shadow(0 3px 12px rgb(0 0 0 / .6)); }
   .gfx-title small { display: inline-flex; align-items: center; gap: .3rem; margin-top: .3rem; font-size: .95rem; font-weight: 800; color: #ffe58a; }
@@ -1197,6 +1201,7 @@ const EN = {
   "Lo que desbloqueas hoy": "What you unlock today",
   "Lo que no publico en ningún otro lado. Solo +18.": "What I don't post anywhere else. 18+ only.",
   "Me gusta": "Likes",
+  "Solo los suscriptores pueden comentar en esta publicación.": "Only subscribers can comment on this post.",
   "Mensajes": "Messages",
   "Mensaje": "Message",
   "Hoy": "Today",
@@ -1999,7 +2004,7 @@ function renderPost(p, ctx) {
     ${mediaHtml}
     <footer class="post-foot">
       <button class="act ${liked ? "liked" : ""}" data-like="${esc(p.id)}" aria-pressed="${liked}" aria-label="${tr("Me gusta")}">${ic("heart")}<span>${num(p.likes_total)}</span></button>
-      <button class="act" data-comments="${esc(p.id)}" data-n="${p.comments_total}" aria-label="${tr("Comentarios")}">${ic("comment")}<span>${num(p.comments_total)}</span></button>
+      <button class="act" data-comments="${esc(p.id)}" data-n="${p.comments_total}" data-free="${p.is_free ? 1 : 0}" aria-label="${tr("Comentarios")}">${ic("comment")}<span>${num(p.comments_total)}</span></button>
       <div class="post-meta">${countsHtml(media)}</div>
     </footer>
     <button class="post-cm-link ${p.comments_total ? "" : "hidden"}" data-comments-link="${esc(p.id)}">${p.comments_total ? cmLinkText(p.comments_total) : ""}</button>
@@ -2119,8 +2124,8 @@ function onFeedClick(e) {
   const cmBtn = e.target.closest("[data-comments], [data-comments-link]");
   if (cmBtn) {
     const id = cmBtn.dataset.comments || cmBtn.dataset.commentsLink;
-    const n = Number(cmBtn.closest(".post")?.querySelector("[data-comments]")?.dataset.n) || 0;
-    return openComments(id, n);
+    const btn = cmBtn.closest(".post")?.querySelector("[data-comments]");
+    return openComments(id, Number(btn?.dataset.n) || 0, { free: btn?.dataset.free === "1" });
   }
   const arrow = e.target.closest(".nav-arrow");
   if (arrow) {
@@ -2455,6 +2460,19 @@ const GIFT_ART = {
     <path d="M100 142 L 100 178" stroke="#2a1150" stroke-width="1.4"/>
     <path d="M46 140 L 52 140 M58 150 L 66 150 M134 140 L 142 140 M148 156 L 154 156" stroke="#d58aa8" stroke-width="1.4"/>
     ${SPK(14, 30, 12)}${SPK(176, 24, 14, .5)}${SPK(70, 8, 10, 1)}`,
+  caja: `<circle class="ga-glow" cx="100" cy="110" r="84" fill="url(#ga-glow-pink)"/>
+    <ellipse cx="100" cy="184" rx="62" ry="7" fill="url(#ga-shadow)"/>
+    <g class="ga-float">
+      <rect x="44" y="98" width="112" height="80" rx="8" fill="url(#ga-wrap)" stroke="#8e0f3a" stroke-width="2"/>
+      <rect x="44" y="98" width="112" height="12" fill="#000" opacity=".15"/>
+      <rect x="34" y="72" width="132" height="32" rx="8" fill="url(#ga-wrap)" stroke="#8e0f3a" stroke-width="2"/>
+      <rect x="40" y="76" width="120" height="5" rx="2.5" fill="#fff" opacity=".35"/>
+      <rect x="90" y="72" width="20" height="106" fill="url(#ga-gold)" stroke="#8f5208" stroke-width="1.5"/>
+      <path d="M100 72 C 82 40, 52 46, 64 66 C 70 75, 88 74, 100 72 Z M100 72 C 118 40, 148 46, 136 66 C 130 75, 112 74, 100 72 Z" fill="url(#ga-gold)" stroke="#8f5208" stroke-width="1.8" stroke-linejoin="round"/>
+      <path d="M96 70 C 86 56, 72 54, 70 62 M104 70 C 114 56, 128 54, 130 62" stroke="#fff6c2" stroke-opacity=".7" stroke-width="2" fill="none" stroke-linecap="round"/>
+      <circle cx="100" cy="72" r="8" fill="url(#ga-gold)" stroke="#8f5208" stroke-width="1.8"/>
+      <path d="M56 112 L 56 164" stroke="#fff" stroke-opacity=".35" stroke-width="5" stroke-linecap="round"/>
+    </g>${SPK(160, 40, 16)}${SPK(30, 60, 12, .6)}`,
   coins: `<circle class="ga-glow" cx="100" cy="100" r="86" fill="url(#ga-glow-gold)"/>
     <ellipse cx="100" cy="184" rx="60" ry="7" fill="url(#ga-shadow)"/>
     <g class="ga-float">
@@ -2600,7 +2618,7 @@ function giftFx(g, opts = {}) {
     fx.innerHTML = `<div class="gfx-glow"></div><div class="gfx-burst">${burst(12, [FXS.spark, FXS.heart, FXS.gold, art])}</div>
       <div class="gfx-stage"><div class="gfx-emo">${art}</div></div>${banner}`;
   } else {
-    const title = tier === 4 ? `🏆 ${tr("REGALO LEGENDARIO")}` : `💎 ${tr("¡Regalo épico!")}`;
+    const title = tier === 4 ? `${FXS.gold}${tr("REGALO LEGENDARIO")}${FXS.gold}` : `${FXS.spark}${tr("¡Regalo épico!")}`;
     fx.innerHTML = `<div class="gfx-back"></div>${tier === 4 ? `<div class="gfx-flash"></div>` : ""}
       <div class="gfx-rays"></div>${tier === 4 ? `<div class="gfx-rays r2"></div>` : ""}
       <div class="gfx-ring"></div>${tier === 4 ? `<div class="gfx-ring r2"></div>` : ""}${extras}
@@ -2732,9 +2750,11 @@ async function resumeGiftAfterPurchase() {
   let id = null;
   try { id = sessionStorage.getItem("gift_open"); sessionStorage.removeItem("gift_open"); } catch { /* sin almacenamiento */ }
   if (!id || !/^[0-9a-f-]{36}$/.test(id)) return;
-  const { data } = await sb.rpc("post_like_counts", { p_ids: [id] });
-  const n = data?.[0]?.comments ?? 0;
-  openComments(id, n, { gift: true });
+  const [{ data }, { data: post }] = await Promise.all([
+    sb.rpc("post_like_counts", { p_ids: [id] }),
+    sb.from("posts").select("is_free").eq("id", id).maybeSingle(),
+  ]);
+  openComments(id, data?.[0]?.comments ?? 0, { gift: true, free: !!post?.is_free });
 }
 
 // Después de comprar: regresa al chat o a la publicación con el panel de regalos abierto.
@@ -2775,9 +2795,9 @@ async function viewCoins(_p, alive) {
   app.innerHTML = `
   <div class="page shop">
     <section class="shop-hero">
-      <span class="shop-kicker">🎁 ${tr("Regalos para {name}", { name: esc(c.name) })}</span>
+      <span class="shop-kicker">${giftArt("caja", "🎁", "ga-inline")} ${tr("Regalos para {name}", { name: esc(c.name) })}</span>
       ${state.user ? `<div class="shop-bal-label">${tr("Tu saldo")}</div>
-      <div class="shop-bal">${COIN}<b id="shop-bal">${num(state.coins ?? 0)}</b></div>` : `<div style="font-size:3.6rem;line-height:1;margin-top:.9rem">🎁</div>`}
+      <div class="shop-bal">${COIN}<b id="shop-bal">${num(state.coins ?? 0)}</b></div>` : `<div class="ga-live" style="font-size:5.2rem;line-height:1;margin-top:.6rem;display:flex;justify-content:center">${giftArt("caja")}</div>`}
       <p class="shop-sub">${tr("Compra monedas y envíale regalos a {name} en los comentarios de sus publicaciones. ¡Ella ve quién se los manda! 💋", { name: esc(c.name) })}</p>
     </section>
     ${ret && state.user ? `<div class="alert alert-warn" style="margin-top:1rem">${tr("Elige un paquete y al terminar te regresamos para que envíes tu regalo.")}</div>` : ""}
@@ -2896,7 +2916,7 @@ function coinsPurchased(coins, balance) {
   const done = $("#shop-done");
   if (done) done.innerHTML = `<div class="shop-done">${ic("check")}<div class="grow"><b>${tr("¡Listo! Se acreditaron {n} monedas.", { n: num(coins || state.coins - before) })}</b>
       <small class="small">${tr("Ya puedes enviar regalos.")}</small></div>
-      <button class="btn btn-accent btn-sm" id="go-gift">🎁 ${tr("Enviar regalo")}</button></div>`;
+      <button class="btn btn-accent btn-sm" id="go-gift">${giftArt("caja", "🎁", "ga-inline")} ${tr("Enviar regalo")}</button></div>`;
   $("#go-gift")?.addEventListener("click", () => goSendGift(ret));
   $("#shop-checkout")?.classList.add("hidden");
   $$(".shop-pack").forEach((x) => x.classList.remove("sel"));
@@ -2944,7 +2964,7 @@ async function viewCoinPayment(params, alive) {
   try { ret = sessionStorage.getItem("gift_return"); sessionStorage.removeItem("coins_before"); } catch { /* sin almacenamiento */ }
   $("#pstatus").outerHTML = ok
     ? `<div class="alert alert-ok">${tr("¡Listo! Ahora tienes {n} monedas.", { n: num(state.coins) })}</div>
-       <button class="btn btn-accent btn-block" style="margin-top:1rem" id="go-gift">🎁 ${tr("Enviar un regalo")}</button>`
+       <button class="btn btn-accent btn-block" style="margin-top:1rem" id="go-gift">${giftArt("caja", "🎁", "ga-inline")} ${tr("Enviar un regalo")}</button>`
     : `<div class="alert alert-warn">${tr("Tu pago aún se está procesando. Tus monedas aparecerán automáticamente en cuanto Mercado Pago lo apruebe.")}</div>
        <a class="btn btn-line btn-block" style="margin-top:1rem" href="#/monedas">${tr("Ir a la tienda")}</a>`;
   if (ok) giftFx({ id: "coins", emoji: "🪙", coins: 999, name: "", name_en: "" }, { label: tr("+{n} monedas", { n: num(state.coins - before) }) });
@@ -3191,7 +3211,7 @@ async function viewChat(params, alive) {
           <textarea id="chat-input" rows="1" maxlength="${CHAT_MAX + 50}" placeholder="${tr("Envía un mensaje…")}" aria-label="${tr("Escribe un mensaje")}" enterkeyhint="send"></textarea>
           <button class="cm-send" id="chat-send" type="submit" disabled aria-label="${tr("Enviar")}">${ic("send")}</button>
         </div>
-        ${state.isAdmin ? "" : `<button type="button" class="cm-gift-btn" id="chat-gift" aria-label="${tr("Enviar un regalo")}" title="${tr("Enviar un regalo")}">🎁</button>`}
+        ${state.isAdmin ? "" : `<button type="button" class="cm-gift-btn" id="chat-gift" aria-label="${tr("Enviar un regalo")}" title="${tr("Enviar un regalo")}">${giftArt("caja")}</button>`}
       </form>`;
 
   app.innerHTML = `
@@ -3482,6 +3502,7 @@ const CM_ERR = {
   funds: "No tienes monedas suficientes. Recarga para enviar este regalo.",
   creator: "La creadora no puede enviarse regalos.",
   gift: "Ese regalo ya no está disponible.",
+  subscribers_only: "Solo los suscriptores pueden comentar en esta publicación.",
 };
 const cmErr = (r) => tr(CM_ERR[r] ?? "No se pudo completar. Intenta de nuevo.");
 // Color fijo para la inicial de cada usuario (como los avatares por defecto de las redes).
@@ -3601,6 +3622,7 @@ function cmNeedAccount() {
 function cmSetReply(item) {
   const s = cmState;
   if (!state.user) return cmNeedAccount();
+  if (s.locked) return toast(tr("Solo los suscriptores pueden comentar en esta publicación."));
   const bar = s.el.querySelector("#cm-replying");
   if (!item) { s.replyTo = null; bar.classList.add("hidden"); return; }
   s.replyTo = item.dataset.parent || item.dataset.cid;
@@ -3686,6 +3708,8 @@ async function cmPin(item, pin) {
 
 function openComments(postId, total = 0, opts = {}) {
   if (cmState) closeComments(true);
+  // En publicaciones de pago solo comentan los suscriptores (el servidor también lo exige).
+  const locked = !state.isAdmin && !state.active && !opts.free;
   const back = document.createElement("div");
   back.className = "cm-back";
   back.innerHTML = `
@@ -3695,19 +3719,22 @@ function openComments(postId, total = 0, opts = {}) {
       <button class="icon-btn cm-x" data-cclose aria-label="${tr("Cerrar")}">${ic("close", "ic-sm")}</button></header>
     <div class="cm-list" id="cm-list">${cmSkeleton()}</div>
     <footer class="cm-foot">
-      ${state.user ? `
+      ${locked ? `<div class="chat-lock"><div class="lk">${ic("lock", "ic-sm")}</div>
+          <p>${tr("Solo los suscriptores pueden comentar en esta publicación.")}</p>
+          <button class="btn btn-accent btn-sm" data-cclose data-subscribe>${tr("Suscribirme")}</button></div>`
+      : state.user ? `
         <div class="cm-emojis">${CM_EMOJIS.map((e) => `<button type="button" data-cemoji="${e}" aria-label="${e}">${e}</button>`).join("")}</div>
         <div class="cm-replying hidden" id="cm-replying"><span>${tr("Respondiendo a")} <b></b></span>
           <button type="button" data-cnoreply aria-label="${tr("Cancelar respuesta")}">${ic("close", "ic-xs")}</button></div>
         <form class="cm-form" id="cm-form">
-          ${state.isAdmin ? avatarImg("cm-av") : `<button type="button" class="cm-gift-btn" data-cgift aria-label="${tr("Enviar un regalo")}" title="${tr("Enviar un regalo")}">🎁</button>`}
+          ${state.isAdmin ? avatarImg("cm-av") : `<button type="button" class="cm-gift-btn" data-cgift aria-label="${tr("Enviar un regalo")}" title="${tr("Enviar un regalo")}">${giftArt("caja")}</button>`}
           <div class="cm-field">
             <textarea id="cm-input" rows="1" maxlength="600" placeholder="${tr("Agrega un comentario…")}" aria-label="${tr("Escribe un comentario")}" enterkeyhint="send"></textarea>
             <button class="cm-send" id="cm-send" type="submit" disabled aria-label="${tr("Publicar comentario")}">${ic("send")}</button>
           </div>
         </form>
         <div class="cm-count" id="cm-count" aria-live="polite"></div>`
-      : `<div class="cm-guest"><button type="button" class="cm-gift-btn" data-cjoin aria-label="${tr("Enviar un regalo")}">🎁</button><p class="grow">${tr("Crea una cuenta gratis para comentar")}</p>
+      : `<div class="cm-guest"><button type="button" class="cm-gift-btn" data-cjoin aria-label="${tr("Enviar un regalo")}">${giftArt("caja")}</button><p class="grow">${tr("Crea una cuenta gratis para comentar")}</p>
           <button class="btn btn-accent btn-sm" data-cjoin>${tr("Crear cuenta")}</button></div>`}
     </footer>
     <div class="gf" id="gf" role="dialog" aria-label="${tr("Enviar un regalo")}"></div>
@@ -3716,7 +3743,7 @@ function openComments(postId, total = 0, opts = {}) {
   const prevOverflow = document.body.style.overflow;
   document.body.style.overflow = "hidden";
   const opener = document.activeElement;
-  cmState = { postId, el: back, cursor: null, done: false, loading: false, replyTo: null, total,
+  cmState = { postId, el: back, cursor: null, done: false, loading: false, replyTo: null, total, locked,
     restore: () => { document.body.style.overflow = prevOverflow; opener?.focus?.({ preventScroll: true }); } };
   cmSetTotal(total);
   requestAnimationFrame(() => requestAnimationFrame(() => back.classList.add("open")));
@@ -3792,7 +3819,7 @@ function openComments(postId, total = 0, opts = {}) {
 
   gfBind(back);
   cmLoad();
-  if (opts.gift && state.user && !state.isAdmin) gfOpen();
+  if (opts.gift && state.user && !state.isAdmin && !locked) gfOpen();
   else if (matchMedia("(hover: hover)").matches) setTimeout(() => back.querySelector("#cm-input")?.focus({ preventScroll: true }), 320);
 }
 
@@ -4341,7 +4368,7 @@ async function viewAccount(_p, alive) {
         <div class="card pad">
           <div class="row between"><h2 class="section-h">${tr("Mis monedas")}</h2><span class="coin-chip">${COIN}${num(state.coins ?? 0)}</span></div>
           <p class="small mute" style="margin-top:.6rem">${tr("Úsalas para enviarle regalos a {name} en los comentarios.", { name: esc(creator().name) })}</p>
-          <a class="btn btn-accent" style="margin-top:1rem" href="#/monedas">🎁 ${tr("Comprar monedas")}</a>
+          <a class="btn btn-accent" style="margin-top:1rem" href="#/monedas">${giftArt("caja", "🎁", "ga-inline")} ${tr("Comprar monedas")}</a>
         </div>
         <div class="card pad">
           <h2 class="section-h" style="margin-bottom:.6rem">${tr("Historial de pagos")}</h2>
