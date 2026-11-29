@@ -1261,7 +1261,7 @@ const EN = {
   "No se pudo cargar la tienda. Recarga la página.": "Couldn't load the store. Please reload the page.",
   "Regalos para {name}": "Gifts for {name}",
   "Tu saldo": "Your balance",
-  "Compra monedas y envíale regalos a {name} en los comentarios de sus publicaciones. ¡Ella ve quién se los manda! 💋": "Buy coins and send {name} gifts in the comments of her posts. She sees who sends them! 💋",
+  "Compra monedas y envíale regalos a {name} por mensaje privado o en los comentarios de sus publicaciones. ¡Ella ve quién se los manda! 💋": "Buy coins and send {name} gifts by private message or in the comments of her posts. She sees who sends them! 💋",
   "Elige un paquete y al terminar te regresamos a la publicación para enviar tu regalo.": "Choose a pack and when you're done we'll take you back to the post to send your gift.",
   "Crea una cuenta gratis para comprar monedas": "Create a free account to buy coins",
   "Ya tengo cuenta": "I already have an account",
@@ -1277,7 +1277,7 @@ const EN = {
   "Aún no tienes movimientos.": "No activity yet.",
   "Preguntas frecuentes": "FAQ",
   "¿Cómo envío un regalo?": "How do I send a gift?",
-  "Abre los comentarios de cualquier publicación y toca el botón 🎁. Elige el regalo y toca Enviar. Aparece en los comentarios con tu nombre.": "Open the comments of any post and tap the 🎁 button. Pick a gift and tap Send. It shows up in the comments with your name.",
+  "Toca el botón 🎁 en tu chat con ella (solo suscriptores) o en los comentarios de una publicación. Elige el regalo y toca Enviar: le llega al instante con tu nombre.": "Tap the 🎁 button in your chat with her (subscribers only) or in the comments of a post. Pick a gift and tap Send: she gets it instantly with your name.",
   "¿Las monedas caducan?": "Do coins expire?",
   "No. Tus monedas se quedan en tu cuenta hasta que las uses.": "No. Your coins stay in your account until you use them.",
   "¿Puedo recuperar mi dinero?": "Can I get my money back?",
@@ -2800,7 +2800,7 @@ async function viewCoins(_p, alive) {
       <span class="shop-kicker">${giftArt("caja", "🎁", "ga-inline")} ${tr("Regalos para {name}", { name: esc(c.name) })}</span>
       ${state.user ? `<div class="shop-bal-label">${tr("Tu saldo")}</div>
       <div class="shop-bal">${COIN}<b id="shop-bal">${num(state.coins ?? 0)}</b></div>` : `<div class="ga-live" style="font-size:5.2rem;line-height:1;margin-top:.6rem;display:flex;justify-content:center">${giftArt("caja")}</div>`}
-      <p class="shop-sub">${tr("Compra monedas y envíale regalos a {name} en los comentarios de sus publicaciones. ¡Ella ve quién se los manda! 💋", { name: esc(c.name) })}</p>
+      <p class="shop-sub">${tr("Compra monedas y envíale regalos a {name} por mensaje privado o en los comentarios de sus publicaciones. ¡Ella ve quién se los manda! 💋", { name: esc(c.name) })}</p>
     </section>
     ${ret && state.user ? `<div class="alert alert-warn" style="margin-top:1rem">${tr("Elige un paquete y al terminar te regresamos para que envíes tu regalo.")}</div>` : ""}
     ${state.user ? "" : `<div class="card pad" style="margin-top:1rem;text-align:center">
@@ -2833,7 +2833,7 @@ async function viewCoins(_p, alive) {
 
     <h2 class="subp-h">${tr("Preguntas frecuentes")}</h2>
     <div class="subp-faq">
-      <details><summary>${tr("¿Cómo envío un regalo?")}</summary><p>${tr("Abre los comentarios de cualquier publicación y toca el botón 🎁. Elige el regalo y toca Enviar. Aparece en los comentarios con tu nombre.")}</p></details>
+      <details><summary>${tr("¿Cómo envío un regalo?")}</summary><p>${tr("Toca el botón 🎁 en tu chat con ella (solo suscriptores) o en los comentarios de una publicación. Elige el regalo y toca Enviar: le llega al instante con tu nombre.")}</p></details>
       <details><summary>${tr("¿Las monedas caducan?")}</summary><p>${tr("No. Tus monedas se quedan en tu cuenta hasta que las uses.")}</p></details>
       <details><summary>${tr("¿Puedo recuperar mi dinero?")}</summary><p>${tr("Las monedas no tienen valor en efectivo y no son reembolsables una vez acreditadas, salvo cobro duplicado o si no se acreditaron en 24 horas. Consulta la Política de reembolsos.")}</p></details>
       <details><summary>${tr("¿Qué aparece en mi estado de cuenta?")}</summary><p>${tr("Un cargo de Mercado Pago o de PayPal, igual que la suscripción.")}</p></details>
